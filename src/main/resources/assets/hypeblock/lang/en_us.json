@@ -64,5 +64,9 @@
 	"hypeblock.status.active": "Active",
 	"hypeblock.status.with_bpm": "%s · %s BPM",
 	"hypeblock.message.not_owner": "Only %s can change this HypeBlock.",
-	"hypeblock.message.full": "This HypeBlock already has %s participants."
+	"hypeblock.message.full": "This HypeBlock already has %s participants.",
+	"hypeblock.command.bpm.none": "%s is not sharing a heart rate right now.",
+	"hypeblock.command.value.no_block": "There is no HypeBlock at that position.",
+	"hypeblock.command.value.none": "This HypeBlock has no heart rate right now.",
+	"hypeblock.command.value.result": "HypeBlock: %s BPM"
 }

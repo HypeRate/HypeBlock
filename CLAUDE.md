@@ -16,13 +16,20 @@ The user speaks German; answer in German.
 - Minecraft 26.x is unobfuscated: Mojang names, no mappings. GUI drawing goes through
   `GuiGraphicsExtractor` (HUD elements implement `extractRenderState`). Key codes are no longer GLFW:
   use `InputConstants.KEY_*` (Enter is `KEY_RETURN`).
+- Sample world + screenshots: `HYPEBLOCK_SAMPLE_WORLD=1 ./gradlew runClientGameTest` runs
+  `SampleWorldBuilder` (and skips the normal test). Builds a flat creative world by code, takes the
+  showcase screenshots in spectator mode at 1600x900 (fake BPM without the "(test)" label), then removes
+  the test player from all blocks and copies the save to `build/run/sample-world/HypeBlock Showcase/`.
+  README pictures are `docs/screenshots/*.jpg` (converted with `sips`, quality 82).
+- 26.3 API notes: screens live on `Minecraft.gui` (`gui.screen()`, `gui.setScreen()`); no block codecs;
+  gamerules are `GameRules.ADVANCE_TIME` etc. with `rules.set(rule, value, server)`.
 - Check API names with `javap` against the jars in `.gradle/loom-cache/minecraftMaven/` and the
   Fabric API module jars in `~/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/`.
 
 ## HypeRate API key (secret)
 
 - Never commit it. Locally: `hyperate-api-key.txt` in the repo root (git-ignored); CI: secret
-  `HYPERATE_API_KEY`. The `generateApiKey` Gradle task writes it to `hypeblock/hyperate.key` in the
+  `HYPERATE_API_KEY` (not yet set on GitHub: CI builds a jar without key). The `generateApiKey` Gradle task writes it to `hypeblock/hyperate.key` in the
   client resources of the jar.
 - Before every commit check: `git grep -q --cached -F "$(cat hyperate-api-key.txt)"` must find nothing.
 
@@ -73,5 +80,8 @@ The user speaks German; answer in German.
 - Verified by hand: API key accepted by HypeRate (101; wrong key 401), dev client connects at start.
 - Not yet verified: live `hr_update` values with a real sensor; dedicated server with several players
   (permissions for non-owners, average over real players); German texts in the screen (long labels).
-- Next: sample world with ready-made circuits, landing page (`site/`, static like SusRate),
-  CurseForge texts (CURSEFORGE.md), CI build with the `HYPERATE_API_KEY` secret.
+- Sample world done (5 stations, see README). `/hypeblock bpm <player>` and `/hypeblock value <pos>`
+  return the BPM as command result for command blocks and data packs.
+- Repo: https://github.com/HypeRate/HypeBlock (public), website will be https://minecraft.hyperate.io/.
+- Next: landing page (`site/`, static like SusRate and the GD site), CurseForge texts (CURSEFORGE.md),
+  `HYPERATE_API_KEY` secret on GitHub, release with jar + sample world ZIP.

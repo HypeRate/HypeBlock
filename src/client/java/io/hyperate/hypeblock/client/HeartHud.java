@@ -36,7 +36,7 @@ public final class HeartHud implements HudElement {
 		Minecraft mc = Minecraft.getInstance();
 		HypeBlockConfig config = HypeBlockConfig.get();
 		if (!config.showHud || mc.gui.hud.isHidden() || mc.player == null) return;
-		if (!HeartSource.isFake() && HypeRateClient.state() == HypeRateClient.State.NO_DEVICE_ID) return;
+		if (HeartSource.current() <= 0 && HypeRateClient.state() == HypeRateClient.State.NO_DEVICE_ID) return;
 
 		int bpm = HeartSource.current();
 		Font font = mc.font;

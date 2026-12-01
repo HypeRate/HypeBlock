@@ -64,5 +64,9 @@
 	"hypeblock.status.active": "Aktiv",
 	"hypeblock.status.with_bpm": "%s · %s BPM",
 	"hypeblock.message.not_owner": "Nur %s kann diesen HypeBlock ändern.",
-	"hypeblock.message.full": "Dieser HypeBlock hat schon %s Teilnehmer."
+	"hypeblock.message.full": "Dieser HypeBlock hat schon %s Teilnehmer.",
+	"hypeblock.command.bpm.none": "%s teilt gerade keinen Puls.",
+	"hypeblock.command.value.no_block": "An dieser Stelle ist kein HypeBlock.",
+	"hypeblock.command.value.none": "Dieser HypeBlock hat gerade keinen Puls.",
+	"hypeblock.command.value.result": "HypeBlock: %s BPM"
 }

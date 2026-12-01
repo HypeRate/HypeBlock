@@ -5,7 +5,10 @@
 	"name": "HypeBlock Game Tests",
 	"environment": "*",
 	"entrypoints": {
-		"fabric-client-gametest": ["io.hyperate.hypeblock.gametest.HeartRateClientGameTest"]
+		"fabric-client-gametest": [
+			"io.hyperate.hypeblock.gametest.HeartRateClientGameTest",
+			"io.hyperate.hypeblock.gametest.SampleWorldBuilder"
+		]
 	},
 	"depends": {
 		"hypeblock": "*"
