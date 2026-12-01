@@ -1,0 +1,33 @@
+{
+  "url": "https://minecraft.hyperate.io/#faq",
+  "questions": [
+    {
+      "question": "Do my friends need the mod?",
+      "answer": "Yes, everyone on the server needs HypeBlock, because it adds a new block. Only the players who want to share their own heart rate also need HypeRate and a sensor."
+    },
+    {
+      "question": "Does it work on a server?",
+      "answer": "Yes. Install HypeBlock and Fabric API on a Fabric server. The server calculates the rules, so everyone sees the same lamps, doors and bridges."
+    },
+    {
+      "question": "Do I need HypeRate Desktop?",
+      "answer": "No. Type /hr followed by your HypeRate ID once in the chat. The mod connects to HypeRate by itself and remembers the ID."
+    },
+    {
+      "question": "What happens when my watch disconnects?",
+      "answer": "The HypeBlock turns grey, switches its output off and resets the delay. As soon as every needed heart rate is back, it starts checking again."
+    },
+    {
+      "question": "Bedrock, console or phone?",
+      "answer": "No. HypeBlock is a Fabric mod for Minecraft Java Edition on PC and Mac. The heart rate itself can come from any watch or phone that works with HypeRate."
+    },
+    {
+      "question": "What does the server see?",
+      "answer": "Only your current BPM, while you are online. The server keeps it in memory and never saves it. /hr share off stops sending it."
+    },
+    {
+      "question": "Is it free?",
+      "answer": "Yes. HypeBlock costs 0 € and is open source under the MIT license. The heart rate comes from the free HypeRate app."
+    }
+  ]
+}

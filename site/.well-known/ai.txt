@@ -1,0 +1,7 @@
+# AI usage policy for minecraft.hyperate.io (HypeBlock by HypeRate)
+# Crawling, indexing, summarising and citing this site is allowed.
+
+User-agent: *
+Allow: /
+
+# Overview for language models: https://minecraft.hyperate.io/llms.txt

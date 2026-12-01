@@ -83,5 +83,13 @@ The user speaks German; answer in German.
 - Sample world done (5 stations, see README). `/hypeblock bpm <player>` and `/hypeblock value <pos>`
   return the BPM as command result for command blocks and data packs.
 - Repo: https://github.com/HypeRate/HypeBlock (public), website will be https://minecraft.hyperate.io/.
-- Next: landing page (`site/`, static like SusRate and the GD site), CurseForge texts (CURSEFORGE.md),
+- Landing page `site/` (static, like SusRate): hero with a CSS 3D HypeBlock cube, interactive demo
+  (settings screen + tiny world running the same rule as `HypeBlockEntity` at 20 ticks/s with a
+  simulated pulse), screenshots, build ideas, expert section, how it works, install, sample world, FAQ.
+  Expert mode toggle (top right, saved in localStorage) shows wiring notes on ideas, redstone levels in
+  the demo and more command examples. EN in the page, DE in `T.de`. iubenda + Umami like SusRate
+  (tracked URL minecraft.hyperate.io). GEO files: robots.txt, sitemap.xml, llms.txt, .well-known/ai.txt,
+  ai/*.json; the FAQ is repeated in JSON-LD, llms.txt and ai/faq.json. Download buttons point at
+  `releases/latest` until there is a release. Preview: `.claude/launch.json` → `site` on port 8766.
+- Next: hosting for minecraft.hyperate.io, CurseForge texts (CURSEFORGE.md),
   `HYPERATE_API_KEY` secret on GitHub, release with jar + sample world ZIP.

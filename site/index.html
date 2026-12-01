@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HypeBlock – Your Heartbeat Runs Minecraft</title>
+<meta name="description" content="HypeBlock is a free Minecraft mod by HypeRate: see your real heart rate in the game and turn it into redstone. Lamps that beat with you, doors that open when you're calm, bridges that drop when your squad panics.">
+<link rel="canonical" href="https://minecraft.hyperate.io/">
+<meta property="og:url" content="https://minecraft.hyperate.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HypeBlock – Your Heartbeat Runs Minecraft">
+<meta property="og:site_name" content="HypeBlock">
+<meta property="og:description" content="Free Minecraft mod: your real heart rate in the HUD and the HypeBlock that turns it into redstone. Powered by HypeRate.">
+<meta property="og:image" content="https://minecraft.hyperate.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HypeBlock – Your Heartbeat Runs Minecraft">
+<meta name="twitter:description" content="Free Minecraft mod: your real heart rate in the HUD and the HypeBlock that turns it into redstone. Powered by HypeRate.">
+<meta name="twitter:image" content="https://minecraft.hyperate.io/assets/og.jpg">
+<meta name="theme-color" content="#0a0d18">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+<link rel="alternate" type="application/atom+xml" title="HypeBlock releases" href="https://github.com/HypeRate/HypeBlock/releases.atom">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="HypeRate">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.hyperate.io/#organization",
+   "name": "HypeRate",
+   "url": "https://www.hyperate.io/",
+   "logo": { "@type": "ImageObject", "url": "https://minecraft.hyperate.io/assets/logo.png", "width": 400, "height": 400 },
+   "sameAs": ["https://twitter.com/Hyperate_io", "https://www.youtube.com/channel/UCuLwysFjoyWisVr4C9h8kDQ", "https://github.com/HypeRate"]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://minecraft.hyperate.io/#website",
+   "name": "HypeBlock",
+   "alternateName": "HypeBlock for Minecraft",
+   "url": "https://minecraft.hyperate.io/",
+   "description": "HypeBlock is a free Fabric mod for Minecraft Java that shows the player's real heart rate from HypeRate in the HUD and adds the HypeBlock, a block that turns the heart rate of one player or a group into a redstone signal.",
+   "inLanguage": ["en", "de"],
+   "publisher": { "@id": "https://www.hyperate.io/#organization" }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://minecraft.hyperate.io/#webpage",
+   "url": "https://minecraft.hyperate.io/",
+   "name": "HypeBlock – Your Heartbeat Runs Minecraft",
+   "isPartOf": { "@id": "https://minecraft.hyperate.io/#website" },
+   "about": { "@id": "https://minecraft.hyperate.io/#software" },
+   "primaryImageOfPage": "https://minecraft.hyperate.io/assets/og.jpg",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://minecraft.hyperate.io/#software",
+   "name": "HypeBlock",
+   "description": "HypeBlock is a free Fabric mod for Minecraft Java that shows the player's real heart rate from HypeRate in the HUD and adds the HypeBlock, a block that turns the heart rate of one player or a group into a redstone signal: threshold with delay, signal strength or heartbeat pulse.",
+   "url": "https://minecraft.hyperate.io/",
+   "applicationCategory": "GameApplication",
+   "applicationSubCategory": "Game mod",
+   "operatingSystem": "Windows, macOS, Linux (Minecraft Java Edition)",
+   "softwareVersion": "0.1.0",
+   "license": "https://opensource.org/licenses/MIT",
+   "downloadUrl": "https://github.com/HypeRate/HypeBlock/releases/latest",
+   "codeRepository": "https://github.com/HypeRate/HypeBlock",
+   "softwareRequirements": "Minecraft Java Edition 26.3, Fabric Loader 0.20.1 or newer, Fabric API, HypeRate app on a smartwatch, phone or chest strap",
+   "featureList": [
+    "Live heart rate with a beating heart in the HUD",
+    "Connects with the HypeRate ID only, no extra program",
+    "HypeBlock: heart rate of the owner or a group of participants (average or highest)",
+    "Threshold output above or below a BPM value with an adjustable delay",
+    "Signal strength output from 1 to 15 across a BPM range",
+    "Heartbeat output: a redstone pulse in time with the heart rate",
+    "Commands that return the BPM for command blocks and data packs",
+    "Sample world with five ready-made circuits"
+   ],
+   "screenshot": [
+    "https://minecraft.hyperate.io/assets/shots/heartbeat.jpg",
+    "https://minecraft.hyperate.io/assets/shots/bridge-open.jpg",
+    "https://minecraft.hyperate.io/assets/shots/strength.jpg",
+    "https://minecraft.hyperate.io/assets/shots/settings.jpg"
+   ],
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock" },
+   "author": { "@id": "https://www.hyperate.io/#organization" },
+   "publisher": { "@id": "https://www.hyperate.io/#organization" },
+   "isAccessibleForFree": true,
+   "sameAs": ["https://github.com/HypeRate/HypeBlock"]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://minecraft.hyperate.io/#faq",
+   "mainEntity": [
+    { "@type": "Question", "name": "Do my friends need the mod?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, everyone on the server needs HypeBlock, because it adds a new block. Only the players who want to share their own heart rate also need HypeRate and a sensor." } },
+    { "@type": "Question", "name": "Does it work on a server?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Install HypeBlock and Fabric API on a Fabric server. The server calculates the rules, so everyone sees the same lamps, doors and bridges." } },
+    { "@type": "Question", "name": "Do I need HypeRate Desktop?", "acceptedAnswer": { "@type": "Answer", "text": "No. Type /hr followed by your HypeRate ID once in the chat. The mod connects to HypeRate by itself and remembers the ID." } },
+    { "@type": "Question", "name": "What happens when my watch disconnects?", "acceptedAnswer": { "@type": "Answer", "text": "The HypeBlock turns grey, switches its output off and resets the delay. As soon as every needed heart rate is back, it starts checking again." } },
+    { "@type": "Question", "name": "Bedrock, console or phone?", "acceptedAnswer": { "@type": "Answer", "text": "No. HypeBlock is a Fabric mod for Minecraft Java Edition on PC and Mac. The heart rate itself can come from any watch or phone that works with HypeRate." } },
+    { "@type": "Question", "name": "What does the server see?", "acceptedAnswer": { "@type": "Answer", "text": "Only your current BPM, while you are online. The server keeps it in memory and never saves it. /hr share off stops sending it." } },
+    { "@type": "Question", "name": "Is it free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. HypeBlock costs 0 € and is open source under the MIT license. The heart rate comes from the free HypeRate app." } }
+   ]
+  }
+ ]
+}
+</script>
+<!-- iubenda Cookie Consent (same HypeRate setup as among-us.hyperate.io and geometry-dash.hyperate.io) -->
+<script type="text/javascript">
+  var _iub = _iub || [];
+  _iub.csConfiguration = {
+    askConsentAtCookiePolicyUpdate: true,
+    enableFadp: true,
+    enableLgpd: true,
+    enableUspr: true,
+    fadpApplies: true,
+    floatingPreferencesButtonDisplay: false,
+    perPurposeConsent: true,
+    siteId: 2123681,
+    cookiePolicyId: 74477999,
+    lang: (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("lang"); } catch (e) {}
+      var browserDe = (navigator.language || "").toLowerCase().indexOf("de") === 0;
+      return saved || (browserDe ? "de" : "en");
+    })(),
+    storage: { useSiteId: true },
+    callback: {
+      onPreferenceExpressedOrNotNeeded: function (preference) {
+        try {
+          // Umami only with consent for purpose 4 (measurement)
+          var measurementAllowed = true;
+          if (_iub.csConfiguration.perPurposeConsent && preference && preference.purposes) {
+            measurementAllowed = !!preference.purposes[4];
+          }
+          if (!measurementAllowed || window.__hyperateUmamiLoaded) return;
+          window.__hyperateUmamiLoaded = true;
+          var s = document.createElement("script");
+          s.src = "https://analytics.hyperate.io/script.js";
+          s.defer = true;
+          // Same Umami website as the GD and Among Us pages; the URL tells the pages apart
+          s.setAttribute("data-website-id", "162f0736-6b4b-43e9-8123-3842c76deb37");
+          s.setAttribute("data-auto-track", "false");
+          s.onload = function () {
+            if (window.umami && typeof window.umami.track === "function") {
+              umami.track(function (props) {
+                return Object.assign({}, props, { url: "minecraft.hyperate.io", title: "HypeBlock for Minecraft" });
+              });
+            }
+          };
+          document.head.appendChild(s);
+        } catch (e) {
+          console.error("Error in iubenda callback for Umami", e);
+        }
+      }
+    }
+  };
+</script>
+<script type="text/javascript" src="https://cs.iubenda.com/autoblocking/2123681.js"></script>
+<script type="text/javascript" src="//cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8" async></script>
+<style>
+  /* Fonts are self-hosted (OFL licensed, see assets/fonts), so nothing is loaded from Google before consent. */
+  @font-face { font-family: "Lilita One"; font-weight: 400; font-display: swap; src: url(assets/fonts/lilita-one-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Lilita One"; font-weight: 400; font-display: swap; src: url(assets/fonts/lilita-one-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Nunito"; font-weight: 600 800; font-display: swap; src: url(assets/fonts/nunito-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Nunito"; font-weight: 600 800; font-display: swap; src: url(assets/fonts/nunito-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+  :root {
+    --night: #0a0d18;
+    --night-2: #10152a;
+    --stone: #1a1f30;
+    --stone-2: #252b40;
+    --edge-hi: #4a5272;
+    --edge-lo: #070910;
+    --redstone: #ff3448;
+    --redstone-dark: #8c1424;
+    --lamp: #ffd27a;
+    --lamp-off: #5b3d24;
+    --amber: #ffb347;
+    --grass: #5c9a3a;
+    --grass-dark: #3f6e27;
+    --dirt: #6b4a30;
+    --dirt-dark: #4c3320;
+    --text: #ffffff;
+    --soft: #b8bfd8;
+    --dim: #7d84a0;
+    --code: #0d1020;
+    --expert: #59d6ff;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: "Nunito", system-ui, sans-serif; font-weight: 600; color: var(--text);
+    background: var(--night); overflow-x: hidden; line-height: 1.5;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  code { background: rgba(255,255,255,.1); padding: 1px 6px; border-radius: 4px; font-size: .9em; }
+  .px { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+  .toon {
+    font-family: "Lilita One", "Nunito", sans-serif; font-weight: 400; letter-spacing: .01em;
+    -webkit-text-stroke: .1em #000; paint-order: stroke fill; text-shadow: 0 .08em 0 rgba(0,0,0,.6);
+  }
+  .red { color: var(--redstone); }
+
+  /* Blocky panel: square corners, light top-left edge, dark bottom-right edge */
+  .panel {
+    background: var(--stone); border: 3px solid #000;
+    box-shadow: inset 3px 3px 0 var(--edge-hi), inset -3px -3px 0 var(--edge-lo), 0 6px 0 rgba(0,0,0,.4);
+    padding: 22px;
+  }
+
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+  /* ---------- Top bar ---------- */
+  .topbar { position: fixed; top: 12px; right: 12px; z-index: 30; display: flex; gap: 8px; align-items: center; }
+  .chip {
+    font-family: "Lilita One", sans-serif; font-size: 15px; cursor: pointer; color: #fff;
+    background: rgba(0,0,0,.6); border: 2px solid rgba(255,255,255,.45); padding: 4px 10px;
+  }
+  .chip[aria-pressed="true"] { background: var(--redstone); border-color: #fff; -webkit-text-stroke: 3px #000; paint-order: stroke fill; }
+  .chip.expert-toggle { display: flex; align-items: center; gap: 8px; }
+  .chip.expert-toggle .sw { width: 30px; height: 16px; background: #333a55; border: 2px solid #000; position: relative; }
+  .chip.expert-toggle .sw::after { content: ""; position: absolute; top: 1px; left: 1px; width: 10px; height: 10px; background: #9aa2bf; transition: left .15s; }
+  .chip.expert-toggle[aria-pressed="true"] { background: #0f3b4d; border-color: var(--expert); -webkit-text-stroke: 0; }
+  .chip.expert-toggle[aria-pressed="true"] .sw { background: #0b6d8c; }
+  .chip.expert-toggle[aria-pressed="true"] .sw::after { left: 15px; background: #fff; }
+
+  /* The heart tile from the mod's HUD, following you down the page */
+  .tile {
+    position: fixed; top: 12px; left: 12px; z-index: 30; display: flex; align-items: center; gap: 8px;
+    padding: 6px 12px 6px 10px; background: rgba(0,0,0,.62); text-decoration: none;
+    opacity: 0; transform: translateY(-12px); transition: opacity .3s, transform .3s;
+  }
+  .tile.show { opacity: 1; transform: none; }
+  .tile svg { width: 26px; height: 26px; }
+  .tile b { font-family: "Lilita One"; font-weight: 400; font-size: 21px; letter-spacing: .02em; }
+  .tile small { font-family: "Lilita One"; font-size: 13px; color: var(--soft); }
+
+  .pxheart { overflow: visible; }
+  .beat { animation: beat .3s ease-out; }
+  @keyframes beat { 0% { transform: scale(1); } 28% { transform: scale(1.22); } 100% { transform: scale(1); } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 64px 16px 136px; text-align: center; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 36%, rgba(255,52,72,.2), transparent 58%);
+  }
+  .ground {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 96px;
+    background:
+      linear-gradient(var(--grass) 0 18px, var(--grass-dark) 18px 24px, transparent 24px),
+      repeating-linear-gradient(90deg, var(--dirt) 0 24px, var(--dirt-dark) 24px 48px);
+    box-shadow: 0 -2px 0 #000 inset;
+  }
+  .ground::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 24px; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent 0 24px, rgba(0,0,0,.18) 24px 48px);
+  }
+  .cube-wrap { perspective: 900px; width: 180px; height: 180px; margin: 0 auto 18px; position: relative; }
+  .cube-wrap::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255,52,72,.42), transparent 62%); z-index: -1; opacity: .5; transition: opacity .25s;
+  }
+  .cube-wrap.glow::after { opacity: 1; }
+  .cube-beat { width: 100%; height: 100%; transform-style: preserve-3d; }
+  .cube {
+    --s: 112px; position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s);
+    margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); transform-style: preserve-3d;
+    animation: spin 16s linear infinite;
+  }
+  .cube img { position: absolute; width: var(--s); height: var(--s); border: 0; }
+  .cube .f1 { transform: translateZ(calc(var(--s) / 2)); }
+  .cube .f2 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); filter: brightness(.8); }
+  .cube .f3 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); filter: brightness(.7); }
+  .cube .f4 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); filter: brightness(.85); }
+  .cube .f5 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); filter: brightness(1.1); }
+  .cube .f6 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); filter: brightness(.5); }
+  @keyframes spin { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(-24deg) rotateY(360deg); } }
+  .cube-beat.beat { animation: cubebeat .3s ease-out; }
+  @keyframes cubebeat { 0% { transform: scale(1); } 28% { transform: scale(1.09); } 100% { transform: scale(1); } }
+
+  .hero h1 { font-size: clamp(40px, 6.2vw, 78px); line-height: 1.02; margin: 0 0 16px; }
+  .hero h1 .brand { display: block; font-size: .46em; color: var(--soft); margin-bottom: 6px; }
+  .lead { max-width: 690px; margin: 0 auto; font-size: clamp(17px, 2vw, 20px); color: var(--soft); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 26px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer;
+    font-family: "Lilita One", sans-serif; font-size: 21px; letter-spacing: .02em; color: #fff; padding: 13px 26px;
+    border: 3px solid #000; box-shadow: inset 3px 3px 0 rgba(255,255,255,.35), inset -3px -4px 0 rgba(0,0,0,.35), 0 5px 0 #000;
+    -webkit-text-stroke: 4px #000; paint-order: stroke fill; transition: transform .08s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(3px); box-shadow: inset 3px 3px 0 rgba(255,255,255,.35), inset -3px -4px 0 rgba(0,0,0,.35), 0 2px 0 #000; }
+  .btn small { font-size: 14px; opacity: .85; }
+  .btn-red { background: var(--redstone); }
+  .btn-grass { background: var(--grass); }
+  .btn-dark { background: var(--stone-2); }
+  .btn-small { font-size: 16px; padding: 8px 16px; }
+  .btn.soon { background: #3b3f52; cursor: default; }
+  .btn.soon:hover { transform: none; }
+  .hero-note { margin-top: 18px; color: var(--dim); font-size: 15px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 90px 18px; position: relative; }
+  section.alt { background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.035)); border-top: 3px solid #000; border-bottom: 3px solid #000; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .section-title { font-size: clamp(32px, 4.6vw, 52px); text-align: center; margin: 0 0 12px; line-height: 1.1; }
+  .section-lead { text-align: center; max-width: 720px; margin: 0 auto 44px; color: var(--soft); font-size: 18px; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; max-width: 1120px; margin: -70px auto 0; padding: 0 18px; position: relative; z-index: 3; }
+  .stat { text-align: center; padding: 18px 10px; }
+  .stat b { display: block; font-size: 34px; color: var(--lamp); }
+  .stat span { color: var(--soft); font-size: 14px; }
+
+  /* ---------- Demo ---------- */
+  .demo { display: grid; grid-template-columns: 330px 1fr; gap: 22px; align-items: start; }
+  .gui h3 { margin: 0 0 4px; font-size: 24px; text-align: center; }
+  .gui .status { text-align: center; font-family: "Lilita One"; font-size: 18px; margin-bottom: 16px; min-height: 27px; }
+  .gui .row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .gui .row > span.lbl { width: 96px; color: var(--soft); font-size: 15px; }
+  .mcbtn {
+    flex: 1; font-family: "Nunito"; font-weight: 800; font-size: 15px; color: #fff; cursor: pointer; padding: 8px 10px;
+    background: #4b5068; border: 2px solid #000; box-shadow: inset 2px 2px 0 #8a90aa, inset -2px -2px 0 #2a2e40;
+  }
+  .mcbtn:hover { background: #5c6283; }
+  .mcbtn.sq { flex: 0 0 36px; padding: 8px 0; }
+  .mcbtn[disabled] { opacity: .45; cursor: default; }
+  .gui .val { flex: 1; text-align: center; font-weight: 800; }
+  .gui hr { border: 0; border-top: 2px solid #000; box-shadow: 0 2px 0 var(--edge-hi); margin: 16px 0; }
+  .you { margin-top: 4px; }
+  .you .bpm-big { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 6px 0 10px; }
+  .you .bpm-big svg { width: 38px; height: 38px; }
+  .you .bpm-big b { font-family: "Lilita One"; font-size: 40px; font-weight: 400; min-width: 3ch; text-align: right; }
+  .you .bpm-big small { font-family: "Lilita One"; font-size: 18px; color: var(--soft); }
+  input[type=range] { width: 100%; accent-color: var(--redstone); }
+  .you .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .world {
+    position: relative; min-height: 430px; overflow: hidden; padding: 0;
+    background: linear-gradient(#7fb3ff 0%, #a9ccff 58%, var(--grass) 58%, var(--grass) 62%, var(--grass-dark) 62%, var(--grass-dark) 64%, var(--dirt) 64%);
+  }
+  .world .scene { position: absolute; left: 0; right: 0; top: 0; bottom: 36%; display: flex; align-items: flex-end; justify-content: center; padding: 0 18px; }
+  .world .label { position: absolute; top: 12px; left: 14px; right: 14px; display: flex; justify-content: space-between; font-family: "Lilita One"; font-size: 15px; color: #000; opacity: .55; }
+  .world .floor-note { position: absolute; left: 14px; right: 14px; bottom: 12px; color: #f1e2cf; font-size: 14px; text-align: center; text-shadow: 0 1px 0 #000; }
+  .line { display: flex; align-items: flex-end; }
+  .hb { width: 64px; height: 64px; flex: 0 0 64px; position: relative; }
+  .hb img { width: 64px; height: 64px; }
+  .hb .look {
+    position: absolute; bottom: 74px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: rgba(0,0,0,.6);
+    padding: 2px 8px; font-family: "Lilita One"; font-size: 15px;
+  }
+  .dust { display: flex; align-items: flex-end; height: 64px; }
+  .dust i { position: relative; width: 26px; height: 7px; margin-bottom: 2px; background: #4a0d12; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+  .dust i .p { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; font: 700 11px ui-monospace, monospace; color: var(--expert); display: none; text-shadow: 0 1px 0 #000; }
+  body.expert .dust i .p { display: block; }
+  .lamp {
+    width: 40px; height: 40px; background: var(--lamp-off); border: 2px solid #2a1a0d;
+    box-shadow: inset 4px 4px 0 rgba(255,255,255,.08), inset -4px -4px 0 rgba(0,0,0,.25);
+    position: relative;
+  }
+  .lamp::after { content: ""; position: absolute; inset: 9px; border: 3px solid rgba(0,0,0,.25); }
+  .lamp.on { background: var(--lamp); border-color: #8a5a1c; box-shadow: 0 0 22px 6px rgba(255,210,122,.55), inset 4px 4px 0 rgba(255,255,255,.4), inset -4px -4px 0 rgba(176,112,32,.5); }
+  .lamp.on::after { border-color: rgba(176,112,32,.45); }
+  .bar { display: flex; gap: 0; align-items: flex-end; }
+  .bar .cell { display: flex; flex-direction: column; align-items: center; }
+  .bar .cell i { width: 26px; height: 6px; background: #4a0d12; margin-bottom: 1px; position: relative; }
+  .bar .cell i .p { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font: 700 10px ui-monospace, monospace; color: var(--expert); display: none; text-shadow: 0 1px 0 #000; }
+  body.expert .bar .cell i .p { display: block; }
+  .bar .lamp { width: 26px; height: 26px; }
+  .bar .lamp::after { inset: 6px; border-width: 2px; }
+  .heartlamps { display: grid; grid-template-columns: repeat(7, 26px); grid-auto-rows: 26px; gap: 0; }
+  .heartlamps .lamp { width: 26px; height: 26px; }
+  .heartlamps .lamp::after { inset: 6px; border-width: 2px; }
+  .heartlamps .gap { width: 26px; height: 26px; }
+  .door { width: 48px; height: 96px; position: relative; }
+  .door .leaf {
+    position: absolute; inset: 0; background: linear-gradient(90deg, #c9ccd3, #e6e8ec 40%, #b5b9c2); border: 3px solid #555a66;
+    transform-origin: left center; transition: transform .25s;
+    box-shadow: inset 0 0 0 6px rgba(0,0,0,.08);
+  }
+  .door .leaf::before, .door .leaf::after { content: ""; position: absolute; left: 8px; right: 8px; height: 22px; background: rgba(0,0,0,.18); }
+  .door .leaf::before { top: 10px; } .door .leaf::after { top: 44px; }
+  .door.open .leaf { transform: perspective(200px) rotateY(-75deg); }
+  .door .behind { position: absolute; inset: 3px; background: linear-gradient(#3a3f52, #1b1f2c); display: flex; align-items: center; justify-content: center; }
+  .door .behind div { width: 26px; height: 26px; background: #5ee2e2; border: 2px solid #1d8f8f; box-shadow: inset 3px 3px 0 rgba(255,255,255,.4); }
+  .outputs { display: flex; align-items: flex-end; gap: 16px; }
+  .demo-note { text-align: center; color: var(--dim); font-size: 14px; margin-top: 18px; }
+  .xp-note { display: none; margin-top: 12px; font: 600 13px/1.5 ui-monospace, monospace; color: var(--expert); background: rgba(0,0,0,.35); border-left: 3px solid var(--expert); padding: 8px 12px; text-align: left; }
+  body.expert .xp-note { display: block; }
+
+  /* ---------- Feature rows ---------- */
+  .rows { display: grid; gap: 34px; }
+  .frow { display: grid; grid-template-columns: 1.25fr 1fr; gap: 34px; align-items: center; }
+  .frow:nth-child(even) { grid-template-columns: 1fr 1.25fr; }
+  .frow:nth-child(even) .shot { order: 2; }
+  .shot { border: 3px solid #000; box-shadow: 0 6px 0 rgba(0,0,0,.4); background: #000; }
+  .shot.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .kicker { display: inline-block; font-family: "Lilita One"; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: #000; background: var(--lamp); padding: 2px 9px; margin-bottom: 10px; }
+  .frow h3 { font-size: 30px; margin: 0 0 10px; line-height: 1.15; }
+  .frow p { color: var(--soft); margin: 0; font-size: 17px; }
+
+  /* ---------- Ideas ---------- */
+  .ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .idea { display: flex; flex-direction: column; gap: 8px; }
+  .idea .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .idea .e { font-size: 30px; line-height: 1; }
+  .idea h3 { font-size: 22px; margin: 2px 0 0; }
+  .idea p { color: var(--soft); margin: 0; font-size: 15.5px; }
+  .tag { font-family: "Lilita One"; font-size: 13px; padding: 2px 8px; border: 2px solid #000; color: #000; white-space: nowrap; }
+  .tag.easy { background: #7ee081; }
+  .tag.redstone { background: #ff8a95; }
+  .tag.expert { background: var(--expert); }
+  .idea .how { font: 600 12.5px/1.5 ui-monospace, monospace; color: var(--expert); background: rgba(0,0,0,.3); padding: 7px 10px; display: none; margin-top: auto; }
+  body.expert .idea .how { display: block; }
+
+  /* ---------- Expert ---------- */
+  .xp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  /* grid items may shrink below their content (long code lines scroll inside their box) */
+  .xp-grid > *, .demo > *, .frow > *, .worldcard > *, .ideas > *, .steps > * { min-width: 0; }
+  .xp-grid .panel h3 { margin: 0 0 10px; font-size: 22px; }
+  .xp-grid .panel p { color: var(--soft); margin: 0 0 10px; font-size: 15.5px; }
+  table.sig { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  table.sig th, table.sig td { text-align: left; padding: 7px 8px; border-bottom: 2px solid rgba(0,0,0,.5); vertical-align: top; }
+  table.sig th { color: var(--lamp); font-family: "Lilita One"; font-weight: 400; font-size: 15px; }
+  table.sig td:first-child { color: #fff; white-space: nowrap; }
+  table.sig td { color: var(--soft); }
+  .codebox { position: relative; margin: 0 0 12px; }
+  .codebox pre { margin: 0; background: var(--code); border: 2px solid #000; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.55; color: #e7ebff; }
+  .codebox pre .c { color: #7d84a0; }
+  .codebox pre .k { color: var(--expert); }
+  .codebox pre .s { color: var(--lamp); }
+  .copy { position: absolute; top: 6px; right: 6px; font: 700 12px "Nunito"; color: #fff; background: #333a55; border: 2px solid #000; padding: 2px 8px; cursor: pointer; }
+  .xp-more { display: none; }
+  body.expert .xp-more { display: block; }
+  .xp-locked { text-align: center; margin-top: 24px; }
+  body.expert .xp-locked { display: none; }
+  .xp-wide { grid-column: 1 / -1; }
+
+  /* ---------- How it works ---------- */
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: stretch; }
+  .node { text-align: center; padding: 18px 12px; position: relative; }
+  .node .e { font-size: 34px; display: block; margin-bottom: 6px; }
+  .node h4 { margin: 0 0 6px; font-size: 19px; }
+  .node p { margin: 0; color: var(--soft); font-size: 14.5px; }
+  .node:not(:last-child)::after { content: "▶"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: var(--redstone); font-size: 16px; z-index: 2; text-shadow: 0 0 8px rgba(255,52,72,.8); }
+
+  /* ---------- Install ---------- */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: s; }
+  .step { counter-increment: s; position: relative; padding-top: 34px; }
+  .step::before { content: counter(s); position: absolute; top: -18px; left: 18px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-family: "Lilita One"; font-size: 22px; background: var(--redstone); border: 3px solid #000; -webkit-text-stroke: 3px #000; paint-order: stroke fill; }
+  .step h3 { margin: 0 0 8px; font-size: 21px; }
+  .step p { margin: 0; color: var(--soft); font-size: 15px; }
+  .recipe { display: flex; align-items: center; gap: 18px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 48px); gap: 4px; padding: 8px; background: #8b8b8b; border: 3px solid #000; box-shadow: inset 3px 3px 0 #fff6, inset -3px -3px 0 #0006; }
+  .slot { width: 48px; height: 48px; background: #6b6b6b; box-shadow: inset 2px 2px 0 #3a3a3a, inset -2px -2px 0 #b5b5b5; display: flex; align-items: center; justify-content: center; }
+  .slot i { display: block; }
+  .it-iron { width: 28px; height: 14px; background: linear-gradient(#f0f0f0, #b9b9b9); border: 2px solid #5d5d5d; transform: skewX(-12deg); }
+  .it-red { width: 20px; height: 20px; background: radial-gradient(circle at 40% 40%, #ff6a6a, #b10000 60%, transparent 62%); }
+  .it-cmp { width: 30px; height: 30px; background: #a7a7a7; border: 2px solid #4a4a4a; position: relative; }
+  .it-cmp::before, .it-cmp::after { content: ""; position: absolute; width: 6px; height: 10px; background: #c0141e; top: 3px; box-shadow: 0 0 4px #ff3448; }
+  .it-cmp::before { left: 4px; } .it-cmp::after { right: 4px; }
+  .arrow { font-size: 34px; color: var(--soft); }
+  .recipe .out { width: 72px; height: 72px; border: 3px solid #000; }
+  .recipe .lbl { color: var(--soft); font-size: 15px; max-width: 260px; text-align: left; }
+  .install-note { max-width: 760px; margin: 30px auto 0; text-align: center; color: var(--soft); font-size: 16px; }
+
+  /* ---------- World ---------- */
+  .worldcard { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
+  .worldcard ul { margin: 12px 0 0; padding-left: 20px; color: var(--soft); }
+  .worldcard li { margin: 4px 0; }
+
+  /* ---------- FAQ ---------- */
+  .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+  details.panel { padding: 0; }
+  details summary { cursor: pointer; padding: 16px 22px; font-size: 20px; list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; float: right; color: var(--redstone); }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 0; padding: 0 22px 18px; color: var(--soft); }
+
+  .cta { text-align: center; }
+  .cta .big { width: 120px; height: 120px; margin: 0 auto 18px; }
+  .about { max-width: 820px; margin: 0 auto; text-align: center; color: var(--soft); }
+
+  footer { padding: 40px 18px 50px; text-align: center; border-top: 3px solid #000; background: #070910; }
+  footer img { width: 56px; margin: 0 auto 14px; }
+  footer .links, footer .legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-bottom: 12px; }
+  footer .links a { font-family: "Lilita One"; font-size: 17px; text-decoration: none; }
+  footer .legal a { color: var(--dim); font-size: 14px; }
+  footer small { color: var(--dim); display: block; max-width: 760px; margin: 0 auto; }
+
+  @media (max-width: 980px) {
+    .demo, .frow, .frow:nth-child(even), .worldcard, .xp-grid { grid-template-columns: 1fr; }
+    .frow:nth-child(even) .shot { order: 0; }
+    .ideas { grid-template-columns: 1fr 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .node:not(:last-child)::after { content: "▼"; right: 50%; top: auto; bottom: -15px; transform: translateX(50%); }
+    .steps { grid-template-columns: 1fr 1fr; row-gap: 34px; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .ideas, .steps { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; margin-top: -40px; }
+    .topbar .chip.expert-toggle span.t { display: none; }
+    .world { min-height: 380px; }
+    .dust i, .bar .cell i { width: 16px; }
+    .bar .lamp { width: 16px; height: 16px; }
+    .heartlamps { grid-template-columns: repeat(7, 18px); grid-auto-rows: 18px; }
+    .heartlamps .lamp, .heartlamps .gap { width: 18px; height: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cube { animation: none; transform: rotateX(-24deg) rotateY(-35deg); }
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- The 7x7 pixel heart from the mod's texture -->
+    <symbol id="pxh" viewBox="0 0 7 7" shape-rendering="crispEdges">
+      <path fill="#ff3448" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h1v3H0zM3 1h4v3H3zM1 2h2v2H1zM1 4h5v1H1zM2 5h3v1H2zM3 6h1v1H3z"/>
+      <path fill="#ffb0b8" d="M1 1h2v1H1zM1 2h1v1H1z"/>
+    </symbol>
+  </defs>
+</svg>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<a class="tile" id="tile" href="#demo" aria-label="Heart rate demo">
+  <svg class="pxheart" id="tileHeart" viewBox="0 0 7 7"><use href="#pxh"/></svg>
+  <b id="tileBpm">72</b><small>BPM</small>
+</a>
+<div class="topbar">
+  <button type="button" class="chip expert-toggle" id="xpToggle" aria-pressed="false"><span class="sw"></span><span class="t" data-i18n="nav.expert">Expert mode</span></button>
+  <button type="button" class="chip" data-lang="en" aria-pressed="true">EN</button>
+  <button type="button" class="chip" data-lang="de" aria-pressed="false">DE</button>
+</div>
+
+<header class="hero">
+  <div class="cube-wrap" id="cubeWrap" aria-hidden="true">
+    <div class="cube-beat" id="cubeBeat">
+      <div class="cube">
+        <img class="px f1" src="assets/blocks/hypeblock_active.png" alt="">
+        <img class="px f2" src="assets/blocks/hypeblock_active.png" alt="">
+        <img class="px f3" src="assets/blocks/hypeblock_active.png" alt="">
+        <img class="px f4" src="assets/blocks/hypeblock_active.png" alt="">
+        <img class="px f5" src="assets/blocks/hypeblock_active.png" alt="">
+        <img class="px f6" src="assets/blocks/hypeblock_active.png" alt="">
+      </div>
+    </div>
+  </div>
+  <h1 class="toon"><span class="brand">HypeBlock</span><span data-i18n="hero.title1">Your heartbeat</span><br><span class="red" data-i18n="hero.title2">runs Minecraft.</span></h1>
+  <p class="lead" data-i18n="hero.lead">A free mod by HypeRate: see your real heart rate in the game and turn it into redstone. Lamps that beat with you, doors that only open when you're calm, bridges that drop when your squad panics.</p>
+  <div class="buttons">
+    <a class="btn btn-red" href="https://github.com/HypeRate/HypeBlock/releases/latest"><span data-i18n="hero.download">Download</span> <small>.jar</small></a>
+    <a class="btn btn-grass" href="#world"><span data-i18n="hero.world">Sample world</span></a>
+    <span class="btn soon" aria-disabled="true"><span>CurseForge</span> <small data-i18n="hero.soon">soon</small></span>
+  </div>
+  <p class="hero-note" data-i18n="hero.note">Free · Minecraft Java 26.3 · Fabric · Singleplayer &amp; multiplayer</p>
+  <div class="ground" aria-hidden="true"></div>
+</header>
+
+<div class="stats" aria-label="HypeBlock in numbers">
+  <div class="panel stat reveal"><b class="toon">3</b><span data-i18n="n1">outputs: threshold, signal strength, heartbeat</span></div>
+  <div class="panel stat reveal"><b class="toon">0–15</b><span data-i18n="n2">redstone signal, straight from your pulse</span></div>
+  <div class="panel stat reveal"><b class="toon">16</b><span data-i18n="n3">players per block, average or highest</span></div>
+  <div class="panel stat reveal"><b class="toon">/hr</b><span data-i18n="n4">plus your ID. No extra program.</span></div>
+  <div class="panel stat reveal"><b class="toon">0 €</b><span data-i18n="n5">free and open source (MIT)</span></div>
+</div>
+
+<section id="demo">
+  <div class="wrap">
+    <h2 class="section-title toon reveal" data-i18n="demo.title">Wire up your heart</h2>
+    <p class="section-lead reveal" data-i18n="demo.lead">This is the HypeBlock's settings screen, and next to it a tiny world. Pick an output, then get your (simulated) pulse going and watch the redstone react – exactly like the block does in the game.</p>
+    <div class="demo">
+      <div class="panel gui reveal">
+        <h3 class="toon">HypeBlock</h3>
+        <div class="status" id="dStatus">–</div>
+        <div class="row"><button type="button" class="mcbtn" id="dOutput"></button></div>
+        <div class="row" id="rTrigger"><button type="button" class="mcbtn sq" style="flex:0 0 86px" id="dTrigger"></button><button type="button" class="mcbtn sq" data-step="thr:-5">−</button><span class="val" id="dThr"></span><button type="button" class="mcbtn sq" data-step="thr:5">+</button></div>
+        <div class="row" id="rDelay"><span class="lbl" data-i18n="gui.delay">Delay</span><button type="button" class="mcbtn sq" data-step="delay:-1">−</button><span class="val" id="dDelay"></span><button type="button" class="mcbtn sq" data-step="delay:1">+</button></div>
+        <div class="row" id="rFrom"><span class="lbl" data-i18n="gui.from">From</span><button type="button" class="mcbtn sq" data-step="from:-5">−</button><span class="val" id="dFrom"></span><button type="button" class="mcbtn sq" data-step="from:5">+</button></div>
+        <div class="row" id="rTo"><span class="lbl" data-i18n="gui.to">To</span><button type="button" class="mcbtn sq" data-step="to:-5">−</button><span class="val" id="dTo"></span><button type="button" class="mcbtn sq" data-step="to:5">+</button></div>
+        <hr>
+        <div class="you">
+          <div style="text-align:center;color:var(--soft);font-size:15px" data-i18n="you.title">Your heart rate (simulated)</div>
+          <div class="bpm-big"><svg class="pxheart" id="youHeart" viewBox="0 0 7 7"><use href="#pxh"/></svg><b id="youBpm">72</b><small>BPM</small></div>
+          <input type="range" id="target" min="50" max="180" value="72" aria-label="Target heart rate">
+          <div class="actions">
+            <button type="button" class="mcbtn" id="aCalm" data-i18n="you.calm">Breathe</button>
+            <button type="button" class="mcbtn" id="aScare" data-i18n="you.scare">Jump scare!</button>
+            <button type="button" class="mcbtn" id="aWatch" data-i18n="you.off">Watch off</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel world reveal" id="world-demo">
+        <div class="label"><span id="wTitle"></span><span id="wTick"></span></div>
+        <div class="scene" id="scene"></div>
+        <div class="floor-note" id="wNote"></div>
+      </div>
+    </div>
+    <p class="demo-note reveal" data-i18n="demo.note">Simulated heart rate for this demo. In the game it's your real one – and you don't get to choose when it races.</p>
+  </div>
+</section>
+
+<section class="alt" id="features">
+  <div class="wrap">
+    <h2 class="section-title toon reveal" data-i18n="feat.title">Straight from the game</h2>
+    <p class="section-lead reveal" data-i18n="feat.lead">Real screenshots from the HypeBlock Showcase world. Everything here is built from normal redstone – the HypeBlock is the only new block.</p>
+    <div class="rows">
+      <div class="frow reveal">
+        <img class="shot" src="assets/shots/heartbeat.jpg" alt="A heart of redstone lamps on the ground, lit up by a HypeBlock" loading="lazy" width="1600" height="900">
+        <div><span class="kicker" data-i18n="r1.k">Heartbeat</span><h3 class="toon" data-i18n="r1.t">A lamp heart that beats with you</h3><p data-i18n="r1.d">In heartbeat mode the HypeBlock sends a short redstone pulse in time with your heart rate. Connect lamps, note blocks or pistons and your base gets a pulse.</p></div>
+      </div>
+      <div class="frow reveal">
+        <img class="shot" src="assets/shots/strength.jpg" alt="A row of fifteen redstone lamps, nine of them lit" loading="lazy" width="1600" height="900">
+        <div><span class="kicker" data-i18n="r2.k">Signal strength</span><h3 class="toon" data-i18n="r2.t">The higher the pulse, the longer the bar</h3><p data-i18n="r2.d">Signal strength mode turns a BPM range into redstone 1 to 15. Redstone dust loses one level per block, so a row of lamps becomes a heart rate meter.</p></div>
+      </div>
+      <div class="frow reveal">
+        <img class="shot" src="assets/shots/calm-door.jpg" alt="An open iron door next to a HypeBlock, a diamond block behind it" loading="lazy" width="1600" height="900">
+        <div><span class="kicker" data-i18n="r3.k">Threshold + delay</span><h3 class="toon" data-i18n="r3.t">The door that only opens for calm minds</h3><p data-i18n="r3.d">Below 80 BPM for five seconds? The door opens. Get excited and the countdown starts over. Perfect for escape rooms and treasure vaults.</p></div>
+      </div>
+      <div class="frow reveal">
+        <div class="shot pair"><img src="assets/shots/bridge-warning.jpg" alt="HypeBridge with the warning lamp on" loading="lazy" width="1600" height="900"><img src="assets/shots/bridge-open.jpg" alt="HypeBridge opened above the lava" loading="lazy" width="1600" height="900"></div>
+        <div><span class="kicker" data-i18n="r4.k">Group challenge</span><h3 class="toon" data-i18n="r4.t">The HypeBridge</h3><p data-i18n="r4.d">Four friends, one bridge over lava, one HypeBlock watching their average pulse. Over 110 BPM a warning lamp lights up. Stay over 110 for five seconds and the bridge opens.</p></div>
+      </div>
+      <div class="frow reveal">
+        <img class="shot" src="assets/shots/settings.jpg" alt="The HypeBlock settings screen with output, threshold, delay and participants" loading="lazy" width="1600" height="900">
+        <div><span class="kicker" data-i18n="r5.k">Settings</span><h3 class="toon" data-i18n="r5.t">Right-click, set, done</h3><p data-i18n="r5.d">Owner only or a group, average or highest value, above or below a threshold, a delay in seconds. Players join a block themselves – nobody can sign you up.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ideas">
+  <div class="wrap">
+    <h2 class="section-title toon reveal" data-i18n="ideas.title">What will you build?</h2>
+    <p class="section-lead reveal" data-i18n="ideas.lead">A few ideas to get you started. Switch on <b>expert mode</b> (top right) to see how each one is wired.</p>
+    <div class="ideas">
+      <div class="panel idea reveal"><div class="top"><span class="e">💡</span><span class="tag easy" data-i18n="tag.easy">Easy</span></div><h3 class="toon" data-i18n="i1.t">Stream lamp</h3><p data-i18n="i1.d">A lamp behind you in the base that blinks with your heartbeat. Chat sees how you're really doing.</p><div class="how" data-i18n="i1.h">Heartbeat · owner only → lamp directly on the block</div></div>
+      <div class="panel idea reveal"><div class="top"><span class="e">🚪</span><span class="tag easy" data-i18n="tag.easy">Easy</span></div><h3 class="toon" data-i18n="i2.t">Calm vault</h3><p data-i18n="i2.d">The treasure room only opens after a few calm seconds. Hard when your friends are yelling at you.</p><div class="how" data-i18n="i2.h">Threshold below 75 · delay 8 s → iron door</div></div>
+      <div class="panel idea reveal"><div class="top"><span class="e">🌉</span><span class="tag redstone">Redstone</span></div><h3 class="toon" data-i18n="i3.t">HypeBridge</h3><p data-i18n="i3.d">The group crosses a bridge over lava. If the average gets too high for too long, the floor gives way.</p><div class="how" data-i18n="i3.h">Participants · average · above 110 · 5 s → dust beside iron trapdoors</div></div>
+      <div class="panel idea reveal"><div class="top"><span class="e">👻</span><span class="tag redstone">Redstone</span></div><h3 class="toon" data-i18n="i4.t">Horror house</h3><p data-i18n="i4.d">The more scared the group, the worse it gets: lights flicker, doors slam, dispensers fire. Whoever panics first dooms everyone.</p><div class="how" data-i18n="i4.h">Participants · highest value · strength 80–150 → comparators trigger stages</div></div>
+      <div class="panel idea reveal"><div class="top"><span class="e">🧗</span><span class="tag redstone">Redstone</span></div><h3 class="toon" data-i18n="i5.t">Nerves of steel parkour</h3><p data-i18n="i5.d">Platforms on sticky pistons pull back while your pulse is too high. Breathe, then jump.</p><div class="how" data-i18n="i5.h">Threshold above 100 · delay 0 → sticky pistons retract the blocks</div></div>
+      <div class="panel idea reveal"><div class="top"><span class="e">⚔️</span><span class="tag expert" data-i18n="tag.expert">Expert</span></div><h3 class="toon" data-i18n="i6.t">Duel of nerves</h3><p data-i18n="i6.d">Two players, two HypeBlocks, one comparator. The calmer one wins the gate.</p><div class="how" data-i18n="i6.h">2 × strength (owner only) → comparator in subtract mode → gate of the calmer player</div></div>
+      <div class="panel idea reveal"><div class="top"><span class="e">🐉</span><span class="tag expert" data-i18n="tag.expert">Expert</span></div><h3 class="toon" data-i18n="i7.t">Boss with a sense for fear</h3><p data-i18n="i7.d">A data pack reads everyone's BPM and makes the boss stronger the more the arena panics.</p><div class="how" data-i18n="i7.h">execute store result score … run hypeblock bpm @s → effect on the boss per score range</div></div>
+      <div class="panel idea reveal"><div class="top"><span class="e">🧘</span><span class="tag easy" data-i18n="tag.easy">Easy</span></div><h3 class="toon" data-i18n="i8.t">Meditation garden</h3><p data-i18n="i8.d">Lanterns light up one by one as the group calms down. A quiet corner for the end of a long session.</p><div class="how" data-i18n="i8.h">3 × threshold below 90 / 80 / 70 · participants · average → one lantern each</div></div>
+      <div class="panel idea reveal"><div class="top"><span class="e">📺</span><span class="tag expert" data-i18n="tag.expert">Expert</span></div><h3 class="toon" data-i18n="i9.t">Live BPM in the action bar</h3><p data-i18n="i9.d">Everyone sees their own heart rate above the hotbar, and the server can react to it with titles, sounds or effects.</p><div class="how" data-i18n="i9.h">scoreboard + title @a actionbar with {"score":{"name":"*","objective":"bpm"}}</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="expert">
+  <div class="wrap">
+    <h2 class="section-title toon reveal"><span data-i18n="xp.title">For experts</span> <span style="color:var(--expert)">⚙</span></h2>
+    <p class="section-lead reveal" data-i18n="xp.lead">Redstone engineers and command block coders: here's exactly what the HypeBlock does, and how to get heart rates into commands and data packs.</p>
+    <div class="xp-grid">
+      <div class="panel reveal">
+        <h3 class="toon" data-i18n="xp.sig.t">Signals</h3>
+        <table class="sig">
+          <tr><th data-i18n="xp.sig.h1">Output</th><th data-i18n="xp.sig.h2">Redstone</th></tr>
+          <tr><td data-i18n="xp.sig.r1a">Threshold</td><td data-i18n="xp.sig.r1b">15 once the rule held for the delay, else 0. Breaking the rule resets the delay at once.</td></tr>
+          <tr><td data-i18n="xp.sig.r2a">Strength</td><td data-i18n="xp.sig.r2b">1 + round((BPM − From) / (To − From) × 14), clamped to 1–15. 0 always means "no value".</td></tr>
+          <tr><td data-i18n="xp.sig.r3a">Heartbeat</td><td data-i18n="xp.sig.r3b">A 2-tick pulse of 15 at the current BPM (phase accumulator, 120 BPM = every 10 ticks). Calculated, not the measured beats.</td></tr>
+          <tr><td data-i18n="xp.sig.r4a">Comparator</td><td data-i18n="xp.sig.r4b">Reads the same value the block outputs.</td></tr>
+        </table>
+      </div>
+      <div class="panel reveal">
+        <h3 class="toon" data-i18n="xp.tim.t">Timing &amp; data</h3>
+        <table class="sig">
+          <tr><td data-i18n="xp.tim.r1a">Rule</td><td data-i18n="xp.tim.r1b">Runs on the server every game tick (20 per second).</td></tr>
+          <tr><td data-i18n="xp.tim.r2a">Sync</td><td data-i18n="xp.tim.r2b">Each client sends its BPM once a second. Older than 5 s counts as missing.</td></tr>
+          <tr><td data-i18n="xp.tim.r3a">Missing</td><td data-i18n="xp.tim.r3b">Any needed value missing → grey block, output 0, delay reset.</td></tr>
+          <tr><td data-i18n="xp.tim.r4a">Group</td><td data-i18n="xp.tim.r4b">Average (rounded) or highest value of all participants. Up to 16 per block.</td></tr>
+          <tr><td data-i18n="xp.tim.r5a">Rights</td><td data-i18n="xp.tim.r5b">Owner and operators change settings. Players join and leave only themselves.</td></tr>
+        </table>
+      </div>
+      <div class="panel reveal xp-wide">
+        <h3 class="toon" data-i18n="xp.cmd.t">Heart rates in commands</h3>
+        <p data-i18n="xp.cmd.d">Two commands return the BPM as their result, so <code>execute store</code> and <code>execute if</code> can work with it. A missing value makes the command fail (result 0).</p>
+        <div class="codebox"><pre><span class="k">hypeblock bpm</span> &lt;player&gt;      <span class="c"># that player's BPM</span>
+<span class="k">hypeblock value</span> &lt;x y z&gt;     <span class="c"># the group BPM a HypeBlock uses</span>
+<span class="k">hypeblock list</span>              <span class="c"># who is sharing right now</span></pre><button type="button" class="copy" data-i18n="xp.copy">Copy</button></div>
+        <div class="xp-more">
+          <p data-i18n="xp.ex1">Everyone's BPM in the sidebar (repeating command block, always active):</p>
+          <div class="codebox"><pre>scoreboard objectives add bpm dummy <span class="s">"Heart rate"</span>
+scoreboard objectives setdisplay sidebar bpm
+<span class="k">execute as @a store result score @s bpm run hypeblock bpm @s</span></pre><button type="button" class="copy" data-i18n="xp.copy">Copy</button></div>
+          <p data-i18n="xp.ex2">Your own BPM above the hotbar:</p>
+          <div class="codebox"><pre>title @a actionbar [<span class="s">"♥ "</span>,{<span class="s">"score"</span>:{<span class="s">"name"</span>:<span class="s">"*"</span>,<span class="s">"objective"</span>:<span class="s">"bpm"</span>}},<span class="s">" BPM"</span>]</pre><button type="button" class="copy" data-i18n="xp.copy">Copy</button></div>
+          <p data-i18n="xp.ex3">React to panic and to calm:</p>
+          <div class="codebox"><pre><span class="c"># glowing for everyone over 130 BPM</span>
+execute as @a[scores={bpm=130..}] run effect give @s minecraft:glowing 2 0 true
+<span class="c"># a redstone block appears while the nearest player stays under 70</span>
+execute if score @p bpm matches 1..69 run setblock ~ ~1 ~ minecraft:redstone_block
+<span class="c"># the group value of a HypeBlock, e.g. for a boss fight</span>
+execute store result score #arena bpm run hypeblock value 12 64 -30</pre><button type="button" class="copy" data-i18n="xp.copy">Copy</button></div>
+          <p data-i18n="xp.ex4">In a data pack, put the store line in a function tagged <code>#minecraft:tick</code> and you don't need any command blocks.</p>
+        </div>
+        <div class="xp-locked"><button type="button" class="btn btn-dark btn-small" id="xpOpen" data-i18n="xp.open">Show more examples (expert mode)</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="section-title toon reveal" data-i18n="how.title">How your heartbeat gets into the world</h2>
+    <p class="section-lead reveal" data-i18n="how.lead">No extra program on the PC. The mod talks to HypeRate itself, and the server does the redstone.</p>
+    <div class="flow">
+      <div class="panel node reveal"><span class="e">⌚</span><h4 class="toon" data-i18n="how.n1">Your watch</h4><p data-i18n="how.n1d">HypeRate on a smartwatch, phone or chest strap measures your pulse.</p></div>
+      <div class="panel node reveal"><span class="e">❤️</span><h4 class="toon">HypeRate</h4><p data-i18n="how.n2d">Sends it live to everything connected to your ID.</p></div>
+      <div class="panel node reveal"><span class="e">🎮</span><h4 class="toon" data-i18n="how.n3">The mod</h4><p data-i18n="how.n3d">Shows the beating heart in your HUD and passes the value to the server.</p></div>
+      <div class="panel node reveal"><span class="e">🖥️</span><h4 class="toon" data-i18n="how.n4">The server</h4><p data-i18n="how.n4d">Collects the pulses of all participants and runs every HypeBlock's rule.</p></div>
+      <div class="panel node reveal"><span class="e">🟥</span><h4 class="toon" data-i18n="how.n5">Redstone</h4><p data-i18n="how.n5d">Lamps, doors, pistons, TNT – whatever you connected.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="install">
+  <div class="wrap">
+    <h2 class="section-title toon reveal" data-i18n="install.title">Get it running</h2>
+    <p class="section-lead reveal" data-i18n="install.lead">A few minutes. You need Minecraft Java and HypeRate on your watch or phone.</p>
+    <div class="steps">
+      <div class="panel step reveal"><h3 class="toon" data-i18n="s1.t">Get HypeRate</h3><p data-i18n="s1.html">Install <a href="https://www.hyperate.io/" target="_blank" rel="noopener">HypeRate</a> on your watch or phone and copy your HypeRate ID.</p></div>
+      <div class="panel step reveal"><h3 class="toon" data-i18n="s2.t">Fabric</h3><p data-i18n="s2.html">Set up Minecraft 26.3 with <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Fabric Loader</a> and Fabric API. The CurseForge app does both for you.</p></div>
+      <div class="panel step reveal"><h3 class="toon" data-i18n="s3.t">Add HypeBlock</h3><p data-i18n="s3.html">Put <code>hypeblock-0.1.0.jar</code> into the <code>mods</code> folder and start the game.</p></div>
+      <div class="panel step reveal"><h3 class="toon" data-i18n="s4.t">Connect</h3><p data-i18n="s4.html">Type <code>/hr YOUR-ID</code> in the chat. Your heart appears top left – the mod remembers the ID.</p></div>
+    </div>
+    <div class="recipe reveal">
+      <div class="grid3" aria-label="Crafting recipe">
+        <div class="slot"><i class="it-iron"></i></div><div class="slot"><i class="it-red"></i></div><div class="slot"><i class="it-iron"></i></div>
+        <div class="slot"><i class="it-red"></i></div><div class="slot"><i class="it-cmp"></i></div><div class="slot"><i class="it-red"></i></div>
+        <div class="slot"><i class="it-iron"></i></div><div class="slot"><i class="it-red"></i></div><div class="slot"><i class="it-iron"></i></div>
+      </div>
+      <span class="arrow">➜</span>
+      <img class="out px" src="assets/blocks/hypeblock_active.png" alt="HypeBlock">
+      <p class="lbl" data-i18n="recipe">4 iron ingots, 4 redstone, 1 comparator. Place it, right-click it, press <b>Join</b>.</p>
+    </div>
+    <p class="install-note" data-i18n="install.note"><b>Multiplayer:</b> the server and every player need HypeBlock. Only those who want to share their own pulse need HypeRate and a sensor.</p>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="worldcard">
+      <img class="shot reveal" src="assets/shots/bridge-open.jpg" alt="The HypeBridge station in the sample world" loading="lazy" width="1600" height="900">
+      <div class="reveal">
+        <span class="kicker" data-i18n="world.k">Sample world</span>
+        <h2 class="section-title toon" style="text-align:left" data-i18n="world.t">HypeBlock Showcase</h2>
+        <p style="color:var(--soft);font-size:17px;margin:0" data-i18n="world.d">A flat creative world with five ready-made stations along a walkway. Every block is set to "participants": right-click it, press Join, done.</p>
+        <ul>
+          <li data-i18n="world.l1">Heartbeat heart made of lamps</li>
+          <li data-i18n="world.l2">Signal strength bar</li>
+          <li data-i18n="world.l3">Calm door with a treasure</li>
+          <li data-i18n="world.l4">HypeBridge over lava</li>
+          <li data-i18n="world.l5">Command block scoreboard</li>
+        </ul>
+        <div class="buttons" style="justify-content:flex-start">
+          <a class="btn btn-grass" href="https://github.com/HypeRate/HypeBlock/releases/latest"><span data-i18n="world.btn">Download world</span> <small>.zip</small></a>
+        </div>
+        <p style="color:var(--dim);font-size:14px;margin-top:12px" data-i18n="world.note">Unpack the ZIP into your saves folder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <h2 class="section-title toon reveal" data-i18n="faq.title">Questions</h2>
+    <div class="faq">
+      <details class="panel reveal"><summary class="toon" data-i18n="q1.q">Do my friends need the mod?</summary><p data-i18n="q1.a">Yes, everyone on the server needs HypeBlock, because it adds a new block. Only the players who want to share their own heart rate also need HypeRate and a sensor.</p></details>
+      <details class="panel reveal"><summary class="toon" data-i18n="q2.q">Does it work on a server?</summary><p data-i18n="q2.a">Yes. Install HypeBlock and Fabric API on a Fabric server. The server calculates the rules, so everyone sees the same lamps, doors and bridges.</p></details>
+      <details class="panel reveal"><summary class="toon" data-i18n="q3.q">Do I need HypeRate Desktop?</summary><p data-i18n="q3.a">No. Type /hr followed by your HypeRate ID once in the chat. The mod connects to HypeRate by itself and remembers the ID.</p></details>
+      <details class="panel reveal"><summary class="toon" data-i18n="q4.q">What happens when my watch disconnects?</summary><p data-i18n="q4.a">The HypeBlock turns grey, switches its output off and resets the delay. As soon as every needed heart rate is back, it starts checking again.</p></details>
+      <details class="panel reveal"><summary class="toon" data-i18n="q5.q">Bedrock, console or phone?</summary><p data-i18n="q5.a">No. HypeBlock is a Fabric mod for Minecraft Java Edition on PC and Mac. The heart rate itself can come from any watch or phone that works with HypeRate.</p></details>
+      <details class="panel reveal"><summary class="toon" data-i18n="q6.q">What does the server see?</summary><p data-i18n="q6.a">Only your current BPM, while you are online. The server keeps it in memory and never saves it. /hr share off stops sending it.</p></details>
+      <details class="panel reveal"><summary class="toon" data-i18n="q7.q">Is it free?</summary><p data-i18n="q7.a">Yes. HypeBlock costs 0 € and is open source under the MIT license. The heart rate comes from the free HypeRate app.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap reveal">
+    <img class="big px" src="assets/logo.png" alt="">
+    <h2 class="section-title toon" data-i18n="cta.title">Build something that feels you.</h2>
+    <div class="buttons">
+      <a class="btn btn-red" href="https://github.com/HypeRate/HypeBlock/releases/latest"><span data-i18n="hero.download">Download</span> <small>.jar</small></a>
+      <a class="btn btn-dark" href="https://github.com/HypeRate/HypeBlock" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="about">
+  <div class="wrap about reveal">
+    <h2 class="section-title toon" data-i18n="about.title">About HypeBlock</h2>
+    <p data-i18n="about.p1">HypeBlock is a free, open-source mod for Minecraft Java Edition, made by HypeRate, the live heart rate platform used by streamers on Twitch, YouTube and Kick. It gives the Minecraft community a new building material for game mechanics: the real heartbeat of the players.</p>
+    <p data-i18n="about.p2">Version 0.1.0 runs on Minecraft 26.3 with Fabric Loader and Fabric API. The source code and releases are on GitHub. Made in Austria.</p>
+    <div class="buttons" style="margin-top: 20px">
+      <a class="btn btn-dark btn-small" href="https://www.hyperate.io/" target="_blank" rel="noopener">hyperate.io</a>
+      <a class="btn btn-dark btn-small" href="https://github.com/HypeRate/HypeBlock" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img class="px" src="assets/logo.png" alt="HypeBlock">
+  <div class="links">
+    <a href="https://www.hyperate.io">hyperate.io</a>
+    <a href="https://discord.gg/wQZu5HunUF">Discord</a>
+    <a href="https://github.com/HypeRate/HypeBlock">GitHub</a>
+    <a href="https://among-us.hyperate.io/">SusRate</a>
+    <a href="https://geometry-dash.hyperate.io/">Geometry Dash</a>
+    <a href="#about" data-i18n="nav.about">About</a>
+  </div>
+  <div class="legal">
+    <a href="https://www.iubenda.com/privacy-policy/74477999" target="_blank" rel="noopener" data-i18n="legal.imprint">Imprint</a>
+    <a href="https://www.iubenda.com/terms-and-conditions/74477999" target="_blank" rel="noopener" data-i18n="legal.terms">Terms &amp; Conditions</a>
+    <a href="https://www.iubenda.com/privacy-policy/74477999" target="_blank" rel="noopener" data-i18n="legal.privacy">Privacy Policy</a>
+    <a href="https://www.iubenda.com/privacy-policy/74477999/cookie-policy" target="_blank" rel="noopener" data-i18n="legal.cookies">Cookie Policy</a>
+    <a href="#" class="iubenda-cs-preferences-link" data-i18n="legal.prefs">Cookie settings</a>
+  </div>
+  <small data-i18n="footer.note">crafted with 🖤 in Austria · © 2026 HypeRate. Minecraft is a trademark of Mojang Studios. HypeBlock is a fan-made mod and not affiliated with or endorsed by Mojang or Microsoft.</small>
+</footer>
+
+<script>
+(function () {
+  // ---------- Translations (English is the text in the page itself) ----------
+  var T = {
+    de: {
+      "nav.expert": "Experten-Modus", "nav.about": "Über uns",
+      "hero.title1": "Dein Herzschlag", "hero.title2": "steuert Minecraft.",
+      "hero.lead": "Eine kostenlose Mod von HypeRate: Sieh deinen echten Puls im Spiel und mach Redstone daraus. Lampen, die mit dir schlagen, Türen, die nur aufgehen, wenn du ruhig bist, Brücken, die nachgeben, wenn dein Team in Panik gerät.",
+      "hero.download": "Download", "hero.world": "Beispielwelt", "hero.soon": "bald",
+      "hero.note": "Kostenlos · Minecraft Java 26.3 · Fabric · Einzelspieler &amp; Multiplayer",
+      "n1": "Ausgaben: Schwellwert, Signalstärke, Herzschlag",
+      "n2": "Redstone-Signal, direkt aus deinem Puls",
+      "n3": "Spieler pro Block, Durchschnitt oder Höchstwert",
+      "n4": "plus deine ID. Kein extra Programm.",
+      "n5": "kostenlos und Open Source (MIT)",
+      "demo.title": "Verkabel dein Herz",
+      "demo.lead": "Das ist das Einstellungsfenster des HypeBlocks, daneben eine kleine Welt. Wähl eine Ausgabe, bring deinen (simulierten) Puls in Fahrt und schau, wie das Redstone reagiert – genau wie der Block im Spiel.",
+      "demo.note": "Simulierter Puls für diese Demo. Im Spiel ist es dein echter – und du kannst dir nicht aussuchen, wann er rast.",
+      "gui.delay": "Verzögerung", "gui.from": "Von", "gui.to": "Bis",
+      "you.title": "Dein Puls (simuliert)", "you.calm": "Durchatmen", "you.scare": "Jumpscare!", "you.off": "Uhr ab", "you.on": "Uhr an",
+      "feat.title": "Direkt aus dem Spiel",
+      "feat.lead": "Echte Screenshots aus der Welt „HypeBlock Showcase“. Alles hier ist normales Redstone – der HypeBlock ist der einzige neue Block.",
+      "r1.k": "Herzschlag", "r1.t": "Ein Lampen-Herz, das mit dir schlägt",
+      "r1.d": "Im Herzschlag-Modus gibt der HypeBlock einen kurzen Redstone-Impuls im Takt deines Pulses aus. Schließ Lampen, Notenblöcke oder Kolben an und deine Basis bekommt einen Puls.",
+      "r2.k": "Signalstärke", "r2.t": "Je höher der Puls, desto länger der Balken",
+      "r2.d": "Der Signalstärke-Modus macht aus einem BPM-Bereich Redstone 1 bis 15. Redstone-Staub verliert pro Block eine Stufe, also wird eine Reihe Lampen zum Pulsmesser.",
+      "r3.k": "Schwellwert + Verzögerung", "r3.t": "Die Tür, die nur für Ruhige aufgeht",
+      "r3.d": "Fünf Sekunden unter 80 BPM? Die Tür geht auf. Regst du dich auf, beginnt der Countdown von vorn. Perfekt für Escape-Rooms und Schatzkammern.",
+      "r4.k": "Gruppen-Challenge", "r4.t": "Die HypeBridge",
+      "r4.d": "Vier Freunde, eine Brücke über Lava, ein HypeBlock, der ihren Durchschnittspuls überwacht. Über 110 BPM geht eine Warnlampe an. Bleibt ihr fünf Sekunden über 110, klappt die Brücke weg.",
+      "r5.k": "Einstellungen", "r5.t": "Rechtsklick, einstellen, fertig",
+      "r5.d": "Nur Besitzer oder eine Gruppe, Durchschnitt oder Höchstwert, über oder unter einer Grenze, eine Verzögerung in Sekunden. Spieler melden sich selbst an – niemand kann dich eintragen.",
+      "ideas.title": "Was baust du?",
+      "ideas.lead": "Ein paar Ideen für den Anfang. Schalt oben rechts den <b>Experten-Modus</b> ein, um zu sehen, wie jede verkabelt ist.",
+      "tag.easy": "Leicht", "tag.expert": "Experte",
+      "i1.t": "Stream-Lampe", "i1.d": "Eine Lampe hinter dir in der Basis, die mit deinem Herzschlag blinkt. Der Chat sieht, wie es dir wirklich geht.", "i1.h": "Herzschlag · nur Besitzer → Lampe direkt am Block",
+      "i2.t": "Ruhe-Tresor", "i2.d": "Der Schatzraum öffnet sich erst nach ein paar ruhigen Sekunden. Schwer, wenn deine Freunde dich anschreien.", "i2.h": "Schwellwert unter 75 · Verzögerung 8 s → Eisentür",
+      "i3.t": "HypeBridge", "i3.d": "Die Gruppe geht über eine Brücke über Lava. Ist der Durchschnitt zu lange zu hoch, gibt der Boden nach.", "i3.h": "Teilnehmer · Durchschnitt · über 110 · 5 s → Staub neben Eisenfalltüren",
+      "i4.t": "Horrorhaus", "i4.d": "Je mehr Angst die Gruppe hat, desto schlimmer wird es: Licht flackert, Türen knallen, Werfer feuern. Wer zuerst Panik bekommt, reißt alle mit.", "i4.h": "Teilnehmer · Höchstwert · Stärke 80–150 → Komparatoren lösen Stufen aus",
+      "i5.t": "Nerven-Parkour", "i5.d": "Plattformen auf klebrigen Kolben ziehen sich zurück, solange dein Puls zu hoch ist. Durchatmen, dann springen.", "i5.h": "Schwellwert über 100 · Verzögerung 0 → klebrige Kolben ziehen die Blöcke weg",
+      "i6.t": "Nervenduell", "i6.d": "Zwei Spieler, zwei HypeBlocks, ein Komparator. Wer ruhiger bleibt, bekommt das Tor.", "i6.h": "2 × Stärke (nur Besitzer) → Komparator im Subtraktionsmodus → Tor des Ruhigeren",
+      "i7.t": "Ein Boss, der Angst riecht", "i7.d": "Ein Datenpaket liest die BPM aller und macht den Boss stärker, je mehr Panik in der Arena herrscht.", "i7.h": "execute store result score … run hypeblock bpm @s → Effekt auf den Boss je nach Score-Bereich",
+      "i8.t": "Meditationsgarten", "i8.d": "Laternen gehen eine nach der anderen an, während die Gruppe ruhiger wird. Eine stille Ecke für das Ende einer langen Session.", "i8.h": "3 × Schwellwert unter 90 / 80 / 70 · Teilnehmer · Durchschnitt → je eine Laterne",
+      "i9.t": "Live-BPM in der Actionbar", "i9.d": "Jeder sieht seinen eigenen Puls über der Hotbar, und der Server kann mit Titeln, Sounds oder Effekten darauf reagieren.", "i9.h": "Scoreboard + title @a actionbar mit {\"score\":{\"name\":\"*\",\"objective\":\"bpm\"}}",
+      "xp.title": "Für Experten",
+      "xp.lead": "Redstone-Ingenieure und Command-Block-Coder: Hier steht genau, was der HypeBlock macht und wie Pulswerte in Befehle und Datenpakete kommen.",
+      "xp.sig.t": "Signale", "xp.sig.h1": "Ausgabe", "xp.sig.h2": "Redstone",
+      "xp.sig.r1a": "Schwellwert", "xp.sig.r1b": "15, sobald die Regel für die Verzögerung erfüllt war, sonst 0. Bricht die Regel, startet die Verzögerung sofort neu.",
+      "xp.sig.r2a": "Stärke", "xp.sig.r2b": "1 + round((BPM − Von) / (Bis − Von) × 14), begrenzt auf 1–15. 0 heißt immer „kein Wert“.",
+      "xp.sig.r3a": "Herzschlag", "xp.sig.r3b": "Ein 2-Tick-Impuls mit 15 im aktuellen Takt (Phasen-Akkumulator, 120 BPM = alle 10 Ticks). Berechnet, nicht die gemessenen Schläge.",
+      "xp.sig.r4a": "Komparator", "xp.sig.r4b": "Liest denselben Wert, den der Block ausgibt.",
+      "xp.tim.t": "Timing &amp; Daten",
+      "xp.tim.r1a": "Regel", "xp.tim.r1b": "Läuft auf dem Server jeden Spieltick (20 pro Sekunde).",
+      "xp.tim.r2a": "Sync", "xp.tim.r2b": "Jeder Client schickt seine BPM einmal pro Sekunde. Älter als 5 s gilt als fehlend.",
+      "xp.tim.r3a": "Fehlend", "xp.tim.r3b": "Fehlt ein benötigter Wert → grauer Block, Ausgabe 0, Verzögerung zurückgesetzt.",
+      "xp.tim.r4a": "Gruppe", "xp.tim.r4b": "Durchschnitt (gerundet) oder Höchstwert aller Teilnehmer. Bis zu 16 pro Block.",
+      "xp.tim.r5a": "Rechte", "xp.tim.r5b": "Besitzer und Operatoren ändern Einstellungen. Spieler melden nur sich selbst an und ab.",
+      "xp.cmd.t": "Pulswerte in Befehlen",
+      "xp.cmd.d": "Zwei Befehle geben die BPM als Ergebnis zurück, damit <code>execute store</code> und <code>execute if</code> damit arbeiten können. Fehlt der Wert, schlägt der Befehl fehl (Ergebnis 0).",
+      "xp.copy": "Kopieren", "xp.copied": "Kopiert!",
+      "xp.ex1": "Die BPM aller in der Sidebar (Wiederhol-Befehlsblock, immer aktiv):",
+      "xp.ex2": "Der eigene Puls über der Hotbar:",
+      "xp.ex3": "Auf Panik und Ruhe reagieren:",
+      "xp.ex4": "In einem Datenpaket kommt die store-Zeile in eine Funktion mit dem Tag <code>#minecraft:tick</code> – dann brauchst du gar keine Befehlsblöcke.",
+      "xp.open": "Mehr Beispiele zeigen (Experten-Modus)",
+      "how.title": "So kommt dein Herzschlag in die Welt",
+      "how.lead": "Kein extra Programm auf dem PC. Die Mod spricht selbst mit HypeRate, und der Server erledigt das Redstone.",
+      "how.n1": "Deine Uhr", "how.n1d": "HypeRate auf Smartwatch, Handy oder Brustgurt misst deinen Puls.",
+      "how.n2d": "Schickt ihn live an alles, was mit deiner ID verbunden ist.",
+      "how.n3": "Die Mod", "how.n3d": "Zeigt das schlagende Herz in deinem HUD und gibt den Wert an den Server weiter.",
+      "how.n4": "Der Server", "how.n4d": "Sammelt die Pulswerte aller Teilnehmer und rechnet die Regel jedes HypeBlocks.",
+      "how.n5": "Redstone", "how.n5d": "Lampen, Türen, Kolben, TNT – was auch immer du angeschlossen hast.",
+      "install.title": "So bekommst du sie",
+      "install.lead": "Ein paar Minuten. Du brauchst Minecraft Java und HypeRate auf deiner Uhr oder deinem Handy.",
+      "s1.t": "HypeRate holen", "s1.html": "Installier <a href=\"https://www.hyperate.io/\" target=\"_blank\" rel=\"noopener\">HypeRate</a> auf Uhr oder Handy und kopier deine HypeRate-ID.",
+      "s2.t": "Fabric", "s2.html": "Richte Minecraft 26.3 mit <a href=\"https://fabricmc.net/use/installer/\" target=\"_blank\" rel=\"noopener\">Fabric Loader</a> und Fabric API ein. Die CurseForge-App macht beides für dich.",
+      "s3.t": "HypeBlock dazu", "s3.html": "Leg <code>hypeblock-0.1.0.jar</code> in den Ordner <code>mods</code> und starte das Spiel.",
+      "s4.t": "Verbinden", "s4.html": "Tipp <code>/hr DEINE-ID</code> in den Chat. Oben links erscheint dein Herz – die Mod merkt sich die ID.",
+      "recipe": "4 Eisenbarren, 4 Redstone, 1 Komparator. Platzieren, rechtsklicken, <b>Teilnehmen</b> drücken.",
+      "install.note": "<b>Multiplayer:</b> Der Server und alle Spieler brauchen HypeBlock. HypeRate und einen Sensor braucht nur, wer seinen eigenen Puls teilen will.",
+      "world.k": "Beispielwelt", "world.t": "HypeBlock Showcase",
+      "world.d": "Eine flache Kreativwelt mit fünf fertigen Stationen entlang eines Wegs. Jeder Block steht auf „Teilnehmer“: rechtsklicken, Teilnehmen drücken, fertig.",
+      "world.l1": "Herzschlag-Herz aus Lampen", "world.l2": "Signalstärke-Balken", "world.l3": "Ruhe-Tür mit Schatz", "world.l4": "HypeBridge über Lava", "world.l5": "Scoreboard per Befehlsblock",
+      "world.btn": "Welt herunterladen", "world.note": "Entpack die ZIP in deinen saves-Ordner.",
+      "faq.title": "Fragen",
+      "q1.q": "Brauchen meine Freunde die Mod auch?", "q1.a": "Ja, alle auf dem Server brauchen HypeBlock, weil die Mod einen neuen Block hinzufügt. HypeRate und einen Sensor brauchen nur die, die ihren eigenen Puls teilen wollen.",
+      "q2.q": "Läuft das auf einem Server?", "q2.a": "Ja. Installier HypeBlock und Fabric API auf einem Fabric-Server. Der Server rechnet die Regeln, also sehen alle dieselben Lampen, Türen und Brücken.",
+      "q3.q": "Brauche ich HypeRate Desktop?", "q3.a": "Nein. Tipp einmal /hr und deine HypeRate-ID in den Chat. Die Mod verbindet sich selbst mit HypeRate und merkt sich die ID.",
+      "q4.q": "Was passiert, wenn meine Uhr die Verbindung verliert?", "q4.a": "Der HypeBlock wird grau, schaltet die Ausgabe ab und setzt die Verzögerung zurück. Sobald alle benötigten Pulswerte wieder da sind, prüft er von vorn.",
+      "q5.q": "Bedrock, Konsole oder Handy?", "q5.a": "Nein. HypeBlock ist eine Fabric-Mod für Minecraft Java Edition auf PC und Mac. Dein Puls selbst kann von jeder Uhr und jedem Handy kommen, das mit HypeRate funktioniert.",
+      "q6.q": "Was sieht der Server?", "q6.a": "Nur deine aktuelle BPM, solange du online bist. Der Server hält sie im Arbeitsspeicher und speichert sie nie. /hr share off stoppt das Senden.",
+      "q7.q": "Kostet das was?", "q7.a": "Nein. HypeBlock kostet 0 € und ist Open Source unter der MIT-Lizenz. Der Puls kommt aus der kostenlosen HypeRate-App.",
+      "cta.title": "Bau etwas, das dich spürt.",
+      "about.title": "Über HypeBlock",
+      "about.p1": "HypeBlock ist eine kostenlose Open-Source-Mod für Minecraft Java Edition, gemacht von HypeRate, der Live-Puls-Plattform, die Streamer auf Twitch, YouTube und Kick nutzen. Sie gibt der Minecraft-Community einen neuen Baustoff für Spielmechaniken: den echten Herzschlag der Spieler.",
+      "about.p2": "Version 0.1.0 läuft auf Minecraft 26.3 mit Fabric Loader und Fabric API. Quellcode und Releases liegen auf GitHub. Gemacht in Österreich.",
+      "footer.note": "crafted with 🖤 in Austria · © 2026 HypeRate. Minecraft ist eine Marke von Mojang Studios. HypeBlock ist eine Fan-Mod und steht in keiner Verbindung zu Mojang oder Microsoft.",
+      "legal.imprint": "Impressum", "legal.terms": "AGB", "legal.privacy": "Datenschutz", "legal.cookies": "Cookie-Richtlinie", "legal.prefs": "Cookie-Einstellungen",
+      // demo (JS only)
+      "d.out": "Ausgabe: {v}", "d.threshold": "Schwellwert", "d.strength": "Signalstärke", "d.heartbeat": "Herzschlag",
+      "d.above": "Über", "d.below": "Unter",
+      "st.offline": "Warte auf Pulswerte", "st.idle": "Bereit", "st.counting": "Löst aus in {n} s", "st.active": "Aktiv", "st.beat": "Herzschlag",
+      "w.threshold": "Lampe + Tür", "w.strength": "15 Lampen", "w.heartbeat": "Lampen-Herz",
+      "w.n.threshold": "Bleib {dir} {thr} BPM für {d} s – dann geht das Licht an und die Tür auf.",
+      "w.n.strength": "Staub verliert pro Block eine Stufe: Stärke {p} lässt {p} Lampen leuchten.",
+      "w.n.heartbeat": "Ein Impuls pro Herzschlag – bei {bpm} BPM etwa alle {s} s.",
+      "w.n.offline": "Kein Puls – Block grau, Ausgabe aus, Verzögerung zurückgesetzt.",
+      "dir.above": "über", "dir.below": "unter"
+    },
+    en: {
+      "d.out": "Output: {v}", "d.threshold": "Threshold", "d.strength": "Signal strength", "d.heartbeat": "Heartbeat",
+      "d.above": "Above", "d.below": "Below",
+      "st.offline": "Waiting for heart rates", "st.idle": "Ready", "st.counting": "Triggers in {n} s", "st.active": "Active", "st.beat": "Heartbeat",
+      "w.threshold": "Lamp + door", "w.strength": "15 lamps", "w.heartbeat": "Lamp heart",
+      "w.n.threshold": "Stay {dir} {thr} BPM for {d} s – then the light comes on and the door opens.",
+      "w.n.strength": "Dust loses one level per block: strength {p} lights {p} lamps.",
+      "w.n.heartbeat": "One pulse per heartbeat – at {bpm} BPM about every {s} s.",
+      "w.n.offline": "No pulse – block grey, output off, delay reset.",
+      "dir.above": "above", "dir.below": "below",
+      "you.on": "Watch on", "you.off": "Watch off", "xp.copied": "Copied!"
+    }
+  };
+
+  var original = {};
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { original[el.getAttribute("data-i18n")] = el.innerHTML; });
+  var lang = "en";
+  function t(key, vars) {
+    var s = (lang === "de" ? T.de[key] : (T.en[key] || original[key])) || T.en[key] || original[key] || key;
+    if (vars) Object.keys(vars).forEach(function (k) { s = s.split("{" + k + "}").join(vars[k]); });
+    return s;
+  }
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      var text = l === "en" ? original[key] : T.de[key];
+      if (text != null) el.innerHTML = text;
+    });
+    document.querySelectorAll(".topbar [data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === l)); });
+    try { localStorage.setItem("lang", l); } catch (e) {}
+    renderGui(); buildScene(); syncWatchButton();
+  }
+  document.querySelectorAll(".topbar [data-lang]").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang); }); });
+
+  // ---------- Expert mode ----------
+  var xpBtn = document.getElementById("xpToggle");
+  function setExpert(on) {
+    document.body.classList.toggle("expert", on);
+    xpBtn.setAttribute("aria-pressed", String(on));
+    try { localStorage.setItem("expert", on ? "1" : "0"); } catch (e) {}
+  }
+  xpBtn.addEventListener("click", function () { setExpert(!document.body.classList.contains("expert")); });
+  document.getElementById("xpOpen").addEventListener("click", function () { setExpert(true); });
+
+  document.querySelectorAll(".copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.parentNode.querySelector("pre").innerText;
+      var done = function () { var old = b.textContent; b.textContent = t("xp.copied"); setTimeout(function () { b.textContent = t("xp.copy"); }, 1400); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {}); else done();
+    });
+  });
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Night sky with drifting redstone sparks ----------
+  (function sky() {
+    var c = document.getElementById("sky"), g = c.getContext("2d"), stars = [], sparks = [];
+    function size() { c.width = innerWidth; c.height = innerHeight; stars = []; for (var i = 0; i < Math.round(innerWidth * innerHeight / 9000); i++) stars.push([Math.random() * c.width, Math.random() * c.height, Math.random() < .2 ? 3 : 2, Math.random()]); }
+    size(); addEventListener("resize", size);
+    function frame(ts) {
+      g.clearRect(0, 0, c.width, c.height);
+      stars.forEach(function (s) { g.fillStyle = "rgba(255,255,255," + (0.25 + 0.35 * Math.abs(Math.sin(ts / 1800 + s[3] * 6))) + ")"; g.fillRect(s[0] | 0, s[1] | 0, s[2], s[2]); });
+      if (!reduce && Math.random() < 0.08) sparks.push({ x: Math.random() * c.width, y: c.height + 4, v: 0.3 + Math.random() * 0.6, l: 1 });
+      sparks.forEach(function (p) { p.y -= p.v; p.l -= 0.0025; g.fillStyle = "rgba(255,52,72," + Math.max(0, p.l * 0.7) + ")"; g.fillRect(p.x | 0, p.y | 0, 3, 3); });
+      sparks = sparks.filter(function (p) { return p.l > 0 && p.y > -5; });
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  // ---------- Simulated heart rate (drives the tile, the cube and the demo) ----------
+  var sim = { bpm: 72, target: 72, watch: true, scare: 0 };
+  var target = document.getElementById("target");
+  target.addEventListener("input", function () { sim.target = +target.value; });
+  document.getElementById("aCalm").addEventListener("click", function () { sim.target = 62; target.value = 62; sim.scare = 0; });
+  // a jump scare: +60 BPM that wears off over ~20 seconds (Breathe ends it)
+  document.getElementById("aScare").addEventListener("click", function () { sim.scare = 60; });
+  var watchBtn = document.getElementById("aWatch");
+  function syncWatchButton() { watchBtn.textContent = t(sim.watch ? "you.off" : "you.on"); }
+  watchBtn.addEventListener("click", function () { sim.watch = !sim.watch; syncWatchButton(); });
+
+  function shownBpm() { return sim.watch ? Math.round(sim.bpm) : 0; }
+
+  // ---------- The rule, same as HypeBlockEntity ----------
+  var S = { output: "threshold", trigger: "above", thr: 110, delay: 5, from: 60, to: 160 };
+  var R = { status: "offline", power: 0, cond: 0, countdown: 0, phase: 0, pulse: 0, tick: 0 };
+  function strength(v) { var x = (v - S.from) / (S.to - S.from); return Math.max(1, Math.min(15, 1 + Math.round(x * 14))); }
+  function tickRule() {
+    R.tick++;
+    var v = shownBpm();
+    if (v <= 0) { R.cond = 0; R.phase = 0; R.pulse = 0; R.status = "offline"; R.power = 0; R.countdown = 0; return; }
+    if (S.output === "threshold") {
+      var met = S.trigger === "above" ? v > S.thr : v < S.thr, need = S.delay * 20;
+      R.countdown = 0;
+      if (!met) { R.cond = 0; R.status = "idle"; R.power = 0; }
+      else if (R.cond >= need) { R.status = "active"; R.power = 15; }
+      else { R.cond++; R.countdown = Math.ceil((need - R.cond) / 20); if (R.cond >= need) { R.status = "active"; R.power = 15; } else { R.status = "counting"; R.power = 0; } }
+    } else if (S.output === "strength") { R.power = strength(v); R.status = "active"; }
+    else {
+      R.phase += v / 1200;
+      if (R.phase >= 1) { R.phase -= Math.floor(R.phase); R.pulse = 2; }
+      R.power = R.pulse > 0 ? 15 : 0; if (R.pulse > 0) R.pulse--;
+      R.status = R.power > 0 ? "active" : "idle";
+    }
+  }
+
+  // ---------- Settings screen ----------
+  var el = function (id) { return document.getElementById(id); };
+  function renderGui() {
+    el("dOutput").textContent = t("d.out", { v: t("d." + S.output) });
+    el("dTrigger").textContent = t("d." + S.trigger);
+    el("dThr").textContent = S.thr + " BPM";
+    el("dDelay").textContent = S.delay + " s";
+    el("dFrom").textContent = S.from + " BPM";
+    el("dTo").textContent = S.to + " BPM";
+    el("rTrigger").hidden = el("rDelay").hidden = S.output !== "threshold";
+    el("rFrom").hidden = el("rTo").hidden = S.output !== "strength";
+  }
+  var ORDER = ["threshold", "strength", "heartbeat"];
+  el("dOutput").addEventListener("click", function () { S.output = ORDER[(ORDER.indexOf(S.output) + 1) % 3]; R.cond = 0; R.phase = 0; renderGui(); buildScene(); });
+  el("dTrigger").addEventListener("click", function () { S.trigger = S.trigger === "above" ? "below" : "above"; R.cond = 0; renderGui(); });
+  document.querySelectorAll("[data-step]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = b.dataset.step.split(":"), k = p[0], d = +p[1];
+      if (k === "thr") S.thr = Math.max(40, Math.min(220, S.thr + d));
+      if (k === "delay") S.delay = Math.max(0, Math.min(60, S.delay + d));
+      if (k === "from") S.from = Math.max(40, Math.min(S.to - 10, S.from + d));
+      if (k === "to") S.to = Math.min(220, Math.max(S.from + 10, S.to + d));
+      R.cond = 0; renderGui();
+    });
+  });
+
+  // ---------- Tiny world ----------
+  var HEART = ["...#...", "..###..", ".#####.", "#######", "#######", ".##.##."].reverse();
+  var scene = el("scene"), parts = {};
+  function dustColor(p) {
+    if (p <= 0) return "#4a0d12";
+    var f = p / 15; return "rgb(" + Math.round(110 + 145 * f) + "," + Math.round(10 + 30 * f) + "," + Math.round(20 + 25 * f) + ")";
+  }
+  function dustSeg(n) { var d = document.createElement("div"); d.className = "dust"; var segs = []; for (var i = 0; i < n; i++) { var s = document.createElement("i"); s.innerHTML = '<span class="p">0</span>'; d.appendChild(s); segs.push(s); } return { el: d, segs: segs }; }
+  function lamp(cls) { var l = document.createElement("div"); l.className = "lamp" + (cls ? " " + cls : ""); return l; }
+  function buildScene() {
+    scene.innerHTML = ""; parts = {};
+    var line = document.createElement("div"); line.className = "line";
+    var hb = document.createElement("div"); hb.className = "hb";
+    hb.innerHTML = '<div class="look" id="wLook"></div><img class="px" id="wBlock" src="assets/blocks/hypeblock_offline.png" alt="HypeBlock">';
+    line.appendChild(hb);
+    if (S.output === "threshold") {
+      var d = dustSeg(4); parts.dust = d.segs; line.appendChild(d.el);
+      var outs = document.createElement("div"); outs.className = "outputs";
+      parts.lamp = lamp(); var col = document.createElement("div"); col.style.display = "flex"; col.style.flexDirection = "column"; col.style.alignItems = "center"; col.style.gap = "4px";
+      col.appendChild(parts.lamp);
+      var post = document.createElement("div"); post.style.cssText = "width:40px;height:24px;background:#8d8d8d;border:2px solid #444"; col.appendChild(post);
+      outs.appendChild(col);
+      var door = document.createElement("div"); door.className = "door"; door.innerHTML = '<div class="behind"><div></div></div><div class="leaf"></div>'; parts.door = door; outs.appendChild(door);
+      line.appendChild(outs);
+    } else if (S.output === "strength") {
+      var bar = document.createElement("div"); bar.className = "bar"; parts.bar = [];
+      for (var i = 0; i < 15; i++) { var c = document.createElement("div"); c.className = "cell"; var s = document.createElement("i"); s.innerHTML = '<span class="p">0</span>'; var l = lamp(); c.appendChild(s); c.appendChild(l); bar.appendChild(c); parts.bar.push({ d: s, l: l }); }
+      line.appendChild(bar);
+    } else {
+      var d2 = dustSeg(3); parts.dust = d2.segs; line.appendChild(d2.el);
+      var hl = document.createElement("div"); hl.className = "heartlamps"; parts.heart = [];
+      HEART.forEach(function (row) { for (var j = 0; j < 7; j++) { if (row[j] === "#") { var lp = lamp(); hl.appendChild(lp); parts.heart.push(lp); } else { var g = document.createElement("div"); g.className = "gap"; hl.appendChild(g); } } });
+      line.appendChild(hl);
+    }
+    scene.appendChild(line);
+    el("wTitle").textContent = t("w." + S.output);
+  }
+
+  var lampOffTimer = 0;
+  function renderWorld() {
+    var block = el("wBlock"), look = el("wLook");
+    if (!block) return;
+    var file = R.status === "offline" ? "offline" : R.status === "counting" ? "counting" : R.status === "active" ? "active" : "idle";
+    if (S.output === "heartbeat" && R.status === "idle") file = "idle";
+    if (block.dataset.f !== file) { block.src = "assets/blocks/hypeblock_" + file + ".png"; block.dataset.f = file; }
+    var st = R.status === "counting" ? t("st.counting", { n: R.countdown })
+      : R.status === "offline" ? t("st.offline")
+      : S.output === "heartbeat" ? t("st.beat")
+      : t("st." + R.status);
+    var v = shownBpm();
+    var text = v > 0 ? st + " · " + v + " BPM" : st;
+    look.textContent = text;
+    var color = R.status === "offline" ? "#9a9aa6" : R.status === "counting" ? "#ffb347" : (R.status === "active" || S.output === "heartbeat") ? "#ff5a6e" : "#fff";
+    look.style.color = color;
+    var ds = el("dStatus"); ds.textContent = text; ds.style.color = color;
+
+    var p = R.power;
+    if (parts.dust) parts.dust.forEach(function (s, i) { var lv = Math.max(0, p - i); s.style.background = dustColor(lv); s.firstChild.textContent = lv; });
+    // a lamp stays lit ~4 ticks after losing power, like in the game
+    if (p > 0) lampOffTimer = 4; else if (lampOffTimer > 0) lampOffTimer--;
+    var lit = p > 0 || lampOffTimer > 0;
+    if (parts.lamp) parts.lamp.classList.toggle("on", lit);
+    if (parts.door) parts.door.classList.toggle("open", p > 0);
+    if (parts.heart) parts.heart.forEach(function (l) { l.classList.toggle("on", lit); });
+    if (parts.bar) parts.bar.forEach(function (c, i) { var lv = Math.max(0, p - i); c.d.style.background = dustColor(lv); c.d.firstChild.textContent = lv; c.l.classList.toggle("on", lv > 0); });
+
+    var note;
+    if (R.status === "offline") note = t("w.n.offline");
+    else if (S.output === "threshold") note = t("w.n.threshold", { dir: t("dir." + S.trigger), thr: S.thr, d: S.delay });
+    else if (S.output === "strength") note = t("w.n.strength", { p: p });
+    else note = t("w.n.heartbeat", { bpm: v, s: (60 / v).toFixed(2) });
+    el("wNote").textContent = note;
+    el("wTick").textContent = document.body.classList.contains("expert") ? "tick " + R.tick + " · power " + p : "";
+  }
+
+  // ---------- Beats: tile, cube, demo heart ----------
+  var tile = el("tile"), tileBpm = el("tileBpm"), tileHeart = el("tileHeart"), youHeart = el("youHeart"), youBpm = el("youBpm"), cubeBeat = el("cubeBeat"), cubeWrap = el("cubeWrap");
+  function pop(node) { node.classList.remove("beat"); void node.getBoundingClientRect(); node.classList.add("beat"); }
+  var nextBeat = 0;
+  function beatLoop(now) {
+    var v = shownBpm();
+    if (v > 0 && now >= nextBeat) {
+      nextBeat = now + 60000 / v;
+      if (!reduce) { pop(tileHeart); pop(youHeart); pop(cubeBeat); }
+      cubeWrap.classList.add("glow"); setTimeout(function () { cubeWrap.classList.remove("glow"); }, 160);
+    }
+    requestAnimationFrame(beatLoop);
+  }
+  requestAnimationFrame(beatLoop);
+
+  // 20 ticks per second, like the server
+  setInterval(function () {
+    var goal = Math.min(178, sim.target + sim.scare);
+    sim.bpm += (goal - sim.bpm) * (sim.scare > 0 ? 0.08 : 0.025);
+    sim.scare *= 0.998; if (sim.scare < 1) sim.scare = 0;
+    sim.bpm += (Math.random() - 0.5) * 0.35;
+    var v = shownBpm();
+    tileBpm.textContent = v > 0 ? v : "--";
+    youBpm.textContent = v > 0 ? v : "--";
+    tileHeart.style.opacity = youHeart.style.opacity = v > 0 ? 1 : 0.3;
+    tileHeart.style.filter = youHeart.style.filter = v > 0 ? "none" : "grayscale(1)";
+    tickRule();
+    renderWorld();
+  }, 50);
+
+  // tile appears once you scroll past the hero
+  addEventListener("scroll", function () { tile.classList.toggle("show", scrollY > innerHeight * 0.6); }, { passive: true });
+
+  // ---------- Reveal on scroll ----------
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(function (n) { io.observe(n); });
+  } else document.querySelectorAll(".reveal").forEach(function (n) { n.classList.add("in"); });
+
+  // ---------- Start ----------
+  var saved = null, savedXp = null;
+  try { saved = localStorage.getItem("lang"); savedXp = localStorage.getItem("expert"); } catch (e) {}
+  var browserDe = (navigator.language || "").toLowerCase().indexOf("de") === 0;
+  if (savedXp === "1") setExpert(true);
+  setLang(saved || (browserDe ? "de" : "en"));
+})();
+</script>
+</body>
+</html>

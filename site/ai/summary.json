@@ -1,0 +1,22 @@
+{
+  "name": "HypeBlock",
+  "url": "https://minecraft.hyperate.io/",
+  "description": "HypeBlock is a free Fabric mod for Minecraft Java that shows the player's real heart rate from HypeRate in the HUD and adds the HypeBlock, a block that turns the heart rate of one player or a group into a redstone signal.",
+  "publisher": {
+    "name": "HypeRate",
+    "url": "https://www.hyperate.io/"
+  },
+  "category": "Minecraft mod",
+  "version": "0.1.0",
+  "price": "free",
+  "license": "MIT",
+  "languages": [
+    "en",
+    "de"
+  ],
+  "links": {
+    "download": "https://github.com/HypeRate/HypeBlock/releases/latest",
+    "source": "https://github.com/HypeRate/HypeBlock",
+    "llms": "https://minecraft.hyperate.io/llms.txt"
+  }
+}

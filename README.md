@@ -122,6 +122,20 @@ The jar lands in `build/libs/`. Builds need a HypeRate API key to connect: put i
 
 `./gradlew runClient` starts a dev client, `./gradlew runClientGameTest` runs the automated in-game test.
 
+## Website
+
+`site/` is the landing page for https://minecraft.hyperate.io/: one static `index.html` with
+`assets/`, no build step (same setup as among-us.hyperate.io and geometry-dash.hyperate.io), so it can be
+served as a static site. Preview locally with:
+
+```bash
+python3 -m http.server 8766 --directory site
+```
+
+English is the text in the page, German lives in the `T.de` table in the script; keep both in sync. The
+FAQ is repeated in the JSON-LD, `llms.txt` and `ai/faq.json`. Screenshots in `site/assets/shots/` are the
+same as `docs/screenshots/`; block textures in `site/assets/blocks/` come from the mod.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Minecraft is a game by Mojang Studios; HypeBlock is a fan-made mod and not affiliated with or endorsed by Mojang or Microsoft.

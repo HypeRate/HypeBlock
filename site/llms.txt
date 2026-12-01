@@ -1,0 +1,50 @@
+# HypeBlock
+
+> HypeBlock is a free Fabric mod for Minecraft Java Edition that shows the player's real heart rate from HypeRate in the HUD and adds the HypeBlock, a block that turns the heart rate of one player or a group into a redstone signal.
+
+HypeBlock is made by [HypeRate](https://www.hyperate.io/), a live heart rate platform for streamers. Minecraft is a trademark of Mojang Studios; HypeBlock is a fan-made mod and not affiliated with or endorsed by Mojang or Microsoft.
+
+## Key facts
+
+- Platform: Minecraft Java Edition 26.3 with Fabric Loader 0.20.1 or newer and Fabric API (Windows, macOS, Linux). Not for Bedrock, consoles or phones.
+- Current version: 0.1.0. Price: free, open source under the MIT license.
+- Heart rate source: the HypeRate app on a smartwatch, phone or chest strap. The player types /hr followed by the HypeRate ID once; no HypeRate Desktop needed.
+- HUD: a beating pixel heart with the live BPM in a corner of the screen.
+- HypeBlock settings: heart rate of the owner only or of participants (up to 16, average or highest value), output threshold (above or below a BPM value, with a delay in seconds), signal strength (1 to 15 across a BPM range) or heartbeat (a 2-tick redstone pulse at the current BPM).
+- If a needed heart rate is missing (sensor off, player offline, value older than 5 seconds), the block turns grey, its output turns off and the delay resets.
+- Players join or leave a HypeBlock themselves; only the owner and operators change its settings.
+- Commands: /hypeblock bpm <player> and /hypeblock value <x y z> return the BPM as the command result for command blocks and data packs; /hypeblock list shows who shares.
+- Multiplayer: the server and every player need the mod; only players who share their own pulse need HypeRate. The server keeps heart rates in memory only.
+- Crafting recipe: 4 iron ingots in the corners, 4 redstone on the sides, 1 redstone comparator in the middle.
+- Sample world "HypeBlock Showcase" with five stations: heartbeat lamp heart, signal strength bar, calm door, HypeBridge over lava, command block scoreboard.
+
+## Links
+
+- [Website](https://minecraft.hyperate.io/): overview, interactive HypeBlock demo, build ideas, expert section, install guide, FAQ
+- [Download (latest release)](https://github.com/HypeRate/HypeBlock/releases/latest)
+- [Source code on GitHub](https://github.com/HypeRate/HypeBlock)
+- [Release feed](https://github.com/HypeRate/HypeBlock/releases.atom)
+- [HypeRate](https://www.hyperate.io/)
+
+## FAQ
+
+### Do my friends need the mod?
+Yes, everyone on the server needs HypeBlock, because it adds a new block. Only the players who want to share their own heart rate also need HypeRate and a sensor.
+
+### Does it work on a server?
+Yes. Install HypeBlock and Fabric API on a Fabric server. The server calculates the rules, so everyone sees the same lamps, doors and bridges.
+
+### Do I need HypeRate Desktop?
+No. Type /hr followed by your HypeRate ID once in the chat. The mod connects to HypeRate by itself and remembers the ID.
+
+### What happens when my watch disconnects?
+The HypeBlock turns grey, switches its output off and resets the delay. As soon as every needed heart rate is back, it starts checking again.
+
+### Bedrock, console or phone?
+No. HypeBlock is a Fabric mod for Minecraft Java Edition on PC and Mac. The heart rate itself can come from any watch or phone that works with HypeRate.
+
+### What does the server see?
+Only your current BPM, while you are online. The server keeps it in memory and never saves it. /hr share off stops sending it.
+
+### Is it free?
+Yes. HypeBlock costs 0 € and is open source under the MIT license. The heart rate comes from the free HypeRate app.

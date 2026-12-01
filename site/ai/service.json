@@ -1,0 +1,29 @@
+{
+  "name": "HypeBlock",
+  "type": "Game mod",
+  "url": "https://minecraft.hyperate.io/",
+  "capabilities": [
+    "Shows the player's live heart rate (BPM) with a beating heart in the Minecraft HUD",
+    "Adds the HypeBlock, which turns the heart rate of the owner or a group of participants into a redstone signal",
+    "Threshold output above or below a BPM value with a delay, signal strength 1-15 across a BPM range, or a heartbeat pulse",
+    "Group value as average or highest heart rate of up to 16 participants",
+    "Commands that return the BPM for command blocks and data packs",
+    "Sharing with the server can be switched off"
+  ],
+  "requirements": [
+    "Minecraft Java Edition 26.3",
+    "Fabric Loader 0.20.1 or newer and Fabric API",
+    "HypeRate app on a smartwatch, phone or chest strap",
+    "HypeBlock on the server and on every player's client in multiplayer"
+  ],
+  "install": [
+    "Install Fabric Loader and Fabric API for Minecraft 26.3",
+    "Put the HypeBlock jar into the mods folder",
+    "Start Minecraft and type /hr followed by the HypeRate ID",
+    "Craft a HypeBlock, place it, right-click it and press Join"
+  ],
+  "pricing": "free",
+  "license": "MIT",
+  "download": "https://github.com/HypeRate/HypeBlock/releases/latest",
+  "source": "https://github.com/HypeRate/HypeBlock"
+}
