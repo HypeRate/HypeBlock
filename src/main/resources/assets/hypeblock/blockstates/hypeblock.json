@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "status=offline": { "model": "hypeblock:block/hypeblock_offline" },
+    "status=idle": { "model": "hypeblock:block/hypeblock_idle" },
+    "status=counting": { "model": "hypeblock:block/hypeblock_counting" },
+    "status=active": { "model": "hypeblock:block/hypeblock_active" }
+  }
+}

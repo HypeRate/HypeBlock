@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "hypeblock",
+	"version": "${version}",
+	"name": "HypeBlock",
+	"description": "Your real heart rate in Minecraft, powered by HypeRate. See your BPM in game and turn it into redstone.",
+	"authors": ["HypeRate"],
+	"contact": {
+		"homepage": "https://minecraft.hyperate.io/",
+		"sources": "https://github.com/HypeRate/HypeBlock",
+		"issues": "https://github.com/HypeRate/HypeBlock/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/hypeblock/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.hyperate.hypeblock.HypeBlock"],
+		"client": ["io.hyperate.hypeblock.client.HypeBlockClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

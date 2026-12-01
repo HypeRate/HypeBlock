@@ -1,0 +1,81 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+	archivesName = "hypeblock"
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"hypeblock" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+// The HypeRate API key is baked into the client jar at build time. It never goes into git:
+// locally it comes from hyperate-api-key.txt (git-ignored), in CI from the HYPERATE_API_KEY secret.
+def apiKeyFile = layout.projectDirectory.file("hyperate-api-key.txt")
+def generatedKeyDir = layout.buildDirectory.dir("generated/apikey")
+def generateApiKey = tasks.register("generateApiKey") {
+	def envKey = providers.environmentVariable("HYPERATE_API_KEY")
+	def fileKey = providers.fileContents(apiKeyFile).asText
+	inputs.property("keyHash", envKey.orElse(fileKey).orElse("").map { it.trim().hashCode() })
+	outputs.dir(generatedKeyDir)
+	doLast {
+		def key = envKey.orElse(fileKey).orElse("").get().trim()
+		if (key.isEmpty()) logger.warn("No HypeRate API key (HYPERATE_API_KEY or hyperate-api-key.txt): this build cannot connect to HypeRate")
+		def out = generatedKeyDir.get().file("hypeblock/hyperate.key").asFile
+		out.parentFile.mkdirs()
+		out.text = key
+	}
+}
+sourceSets.client.resources.srcDir(generateApiKey)
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	def projectName = project.name
+	inputs.property "projectName", projectName
+	from("LICENSE") {
+		rename { "${it}_$projectName" }
+	}
+}
+
+// Automated in-game test: ./gradlew runClientGameTest (creates a world, sets a test heart rate via chat,
+// checks the server receives it, saves screenshots to build/run/clientGameTest/screenshots).
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "hypeblock-gametest"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}

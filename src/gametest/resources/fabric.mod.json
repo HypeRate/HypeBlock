@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "hypeblock-gametest",
+	"version": "1.0.0",
+	"name": "HypeBlock Game Tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["io.hyperate.hypeblock.gametest.HeartRateClientGameTest"]
+	},
+	"depends": {
+		"hypeblock": "*"
+	}
+}
