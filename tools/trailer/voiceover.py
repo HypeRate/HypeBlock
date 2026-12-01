@@ -14,7 +14,7 @@ import urllib.request
 
 sys.path.insert(0, os.path.dirname(__file__))
 import mc  # noqa: E402
-from script import LINES  # noqa: E402
+from script import LINES, SHORT_LINES  # noqa: E402
 
 API = "https://api.elevenlabs.io"
 
@@ -63,16 +63,18 @@ def main():
     ap.add_argument("--lang", default="en", choices=["en", "de"])
     ap.add_argument("--only", default="")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--script", default="trailer", choices=["trailer", "short"])
     args = ap.parse_args()
     voice, vname = find_voice()
     model = find_model()
     print(f"voice {vname} ({voice}), model {model}")
     if args.list:
         return
-    out = os.path.join(mc.ROOT, "build/trailer/vo", args.lang)
+    lines = SHORT_LINES if args.script == "short" else LINES
+    out = os.path.join(mc.ROOT, "build/trailer/vo", args.lang if args.script == "trailer" else f"short-{args.lang}")
     os.makedirs(out, exist_ok=True)
     only = set(filter(None, args.only.split(",")))
-    texts = [(i, en if args.lang == "en" else de) for i, _, _, en, de in LINES]
+    texts = [(i, en if args.lang == "en" else de) for i, _, _, en, de in lines]
     for n, (lid, text) in enumerate(texts):
         if only and lid not in only:
             continue
