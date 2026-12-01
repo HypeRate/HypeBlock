@@ -69,7 +69,48 @@ def make(lang):
     print("wrote", path, os.path.getsize(path) // 1024, "KB")
 
 
+def make_vertical(lang):
+    """1080x1920 for YouTube Shorts: titles on top, the HypeBlock in the middle, lamp heart below."""
+    VW, VH = 1080, 1920
+    l1, l2, sub = TEXT[lang]
+    shot = os.path.join(mc.ROOT, "build/run/trailer/shots-vertical/heartbeat.mp4")
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", shot, "-vf", f"select=eq(n\\,158),scale={VW}:{VH}",
+                          "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    f = np.frombuffer(raw, np.uint8).reshape(VH, VW, 3)
+    f = fx.Grade(VW, VH, vignette=0.5)(f, vignette=1.0, sat=1.25, exposure=1.7)
+    a = np.asarray(Image.fromarray(f).filter(ImageFilter.GaussianBlur(2.0))).astype(np.float32)
+    ramp = np.clip(1 - np.linspace(0, 1, VH) * 1.7, 0, 1)[:, None, None]  # dark at the top for the text
+    f = (a * (1 - 0.75 * ramp)).astype(np.uint8).copy()
+    yy, xx = np.ogrid[0:VH, 0:VW]
+    d = ((xx - VW / 2) ** 2 + (yy - 930) ** 2) / 380 ** 2
+    f[:] = np.clip(f + np.exp(-d * 2)[:, :, None] * np.array([255, 40, 60], np.float32) * 0.55, 0, 255).astype(np.uint8)
+    t1 = mc.text_image(l1, 13, 0xFFFFFF, bold=True)
+    t2 = mc.text_image(l2, 13, 0xFF5555, bold=True)
+    fx.over(f, t1, (VW - t1.width) // 2, 230)
+    fx.over(f, t2, (VW - t2.width) // 2, 400)
+    face = mc.hb_texture("hypeblock_active").resize((448, 448), Image.NEAREST)
+    shadow = Image.composite(Image.new("RGBA", face.size, (0, 0, 0, 170)), Image.new("RGBA", face.size, (0, 0, 0, 0)), face.getchannel("A"))
+    fx.over(f, shadow, (VW - 448) // 2 + 14, 720)
+    fx.over(f, face, (VW - 448) // 2, 700)
+    st = mc.text_image(sub, 5, 0xFFFF55)
+    sx, sy = (VW - st.width) // 2, 1200
+    f[sy - 14:sy + st.height + 10, sx - 20:sx + st.width + 20] = (
+        f[sy - 14:sy + st.height + 10, sx - 20:sx + st.width + 20].astype(np.float32) * 0.3).astype(np.uint8)
+    fx.over(f, st, sx, sy)
+    tile = mc.text_image("128 BPM", 7, 0xFFFFFF)
+    heart = mc.hb_texture("hypeblock_active").crop((3, 3, 13, 13)).resize((84, 84), Image.NEAREST)
+    tw = 84 + 24 + tile.width
+    x, y = (VW - tw) // 2, 1330
+    f[y - 18:y + 84 + 14, x - 20:x + tw + 20] = (f[y - 18:y + 84 + 14, x - 20:x + tw + 20].astype(np.float32) * 0.35).astype(np.uint8)
+    fx.over(f, heart, x, y - 6)
+    fx.over(f, tile, x + 108, y + 6)
+    path = os.path.join(OUT, f"thumbnail-short-{lang}.jpg")
+    Image.fromarray(f).save(path, quality=90)
+    print("wrote", path, os.path.getsize(path) // 1024, "KB")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for lang in TEXT:
         make(lang)
+        make_vertical(lang)
