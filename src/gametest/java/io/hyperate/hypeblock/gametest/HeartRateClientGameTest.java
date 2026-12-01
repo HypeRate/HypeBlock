@@ -30,7 +30,7 @@ import java.util.function.UnaryOperator;
 public class HeartRateClientGameTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
-		if ("1".equals(System.getenv("HYPEBLOCK_SAMPLE_WORLD"))) return; // only the sample world builder
+		if ("1".equals(System.getenv("HYPEBLOCK_SAMPLE_WORLD")) || "1".equals(System.getenv("HYPEBLOCK_TRAILER"))) return; // only the sample world builder / trailer
 		try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
 			singleplayer.getConnection().waitForChunksRender();
 			TestServerContext server = singleplayer.getServer();

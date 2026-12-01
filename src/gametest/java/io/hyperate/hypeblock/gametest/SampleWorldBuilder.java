@@ -58,9 +58,9 @@ import java.util.stream.Stream;
  */
 public class SampleWorldBuilder implements FabricClientGameTest {
 	static final String WORLD_NAME = "HypeBlock Showcase";
-	private static final int[] STATION_X = {4, 20, 36, 52, 68};
+	static final int[] STATION_X = {4, 20, 36, 52, 68};
 
-	private int y; // standing height (first air block above the grass)
+	int y; // standing height (first air block above the grass)
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -103,7 +103,7 @@ public class SampleWorldBuilder implements FabricClientGameTest {
 		context.runOnClient(client -> client.options.chatVisibility().set(ChatVisiblity.FULL));
 	}
 
-	private void flatCreative(WorldCreationUiState ui) {
+	void flatCreative(WorldCreationUiState ui) {
 		ui.setName(WORLD_NAME);
 		ui.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE);
 		ui.setAllowCommands(true);
@@ -116,7 +116,7 @@ public class SampleWorldBuilder implements FabricClientGameTest {
 
 	// ---------------------------------------------------------------- build
 
-	private void build(MinecraftServer server) {
+	void build(MinecraftServer server) {
 		ServerLevel level = server.overworld();
 		y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, 0, 0);
 		int ground = y - 1;
@@ -337,7 +337,7 @@ public class SampleWorldBuilder implements FabricClientGameTest {
 
 	// ---------------------------------------------------------------- helpers
 
-	private List<BlockPos> hypeBlocks() {
+	List<BlockPos> hypeBlocks() {
 		return List.of(
 				new BlockPos(STATION_X[0], y, 2),
 				new BlockPos(STATION_X[1], y, 2),
@@ -350,7 +350,7 @@ public class SampleWorldBuilder implements FabricClientGameTest {
 		return (HypeBlockEntity) server.overworld().getBlockEntity(pos);
 	}
 
-	private static void hypeBlock(ServerLevel level, int x, int y, int z, UnaryOperator<HypeBlockSettings> settings) {
+	static void hypeBlock(ServerLevel level, int x, int y, int z, UnaryOperator<HypeBlockSettings> settings) {
 		BlockPos pos = new BlockPos(x, y, z);
 		level.setBlockAndUpdate(pos, ModBlocks.HYPEBLOCK.defaultBlockState());
 		HypeBlockEntity be = (HypeBlockEntity) level.getBlockEntity(pos);
@@ -370,11 +370,11 @@ public class SampleWorldBuilder implements FabricClientGameTest {
 		}
 	}
 
-	private static void set(ServerLevel level, int x, int y, int z, BlockState state) {
+	static void set(ServerLevel level, int x, int y, int z, BlockState state) {
 		level.setBlock(new BlockPos(x, y, z), state, 3);
 	}
 
-	private static void run(MinecraftServer server, String command) {
+	static void run(MinecraftServer server, String command) {
 		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
 	}
 
