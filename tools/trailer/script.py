@@ -51,3 +51,25 @@ LINES = [
     ("v23", "end", 1.3, "HypeBlock. Powered by HypeRate.",
      "HypeBlock. Powered by HypeRate."),
 ]
+
+
+# YouTube Short (vertical, ~40 s). Clip-local cue times refer to the clips in promo.py; a line
+# with clip None is placed right after the previous one.
+SHORT_LINES = [
+    ("s01", "intro", 0.3, "What if Minecraft could feel your heartbeat?",
+     "Was wäre, wenn Minecraft deinen Herzschlag spürt?"),
+    ("s02", "hud", 0.3, "This mod reads your real heart rate, live from your watch.",
+     "Diese Mod liest deinen echten Puls, live von deiner Uhr."),
+    ("s03", "heartbeat", 0.3, "Lamps that beat with you.",
+     "Lampen, die mit dir schlagen."),
+    ("s04", "strength", 0.3, "A signal that grows the more hyped you get.",
+     "Ein Signal, das mit deinem Hype wächst."),
+    ("s05", "calmdoor", 0.3, "A door that only opens if you stay calm.",
+     "Eine Tür, die nur aufgeht, wenn du ruhig bleibst."),
+    ("s06", "bridge", 0.3, "And a bridge over lava. Over one-ten for five seconds... and it opens.",
+     "Und eine Brücke über Lava. Fünf Sekunden über hundertzehn... und sie geht auf."),
+    ("s07", "finale", 0.3, "Your heart is the new redstone.",
+     "Dein Herz ist das neue Redstone."),
+    ("s08", "end", 0.4, "HypeBlock. Free mod, link below.",
+     "HypeBlock. Kostenlose Mod, Link unten."),
+]

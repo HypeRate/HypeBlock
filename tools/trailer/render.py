@@ -227,9 +227,9 @@ GENERATORS = {"intro": gen_intro, "end": gen_end}
 # ---------------------------------------------------------------- reading shots
 
 class Reader:
-    def __init__(self, name, src, W, H):
+    def __init__(self, name, src, W, H, shots=None):
         self.W, self.H = W, H
-        path = os.path.join(SHOTS, name + ".mp4")
+        path = os.path.join(shots or SHOTS, name + ".mp4")
         self.proc = subprocess.Popen(
             ["ffmpeg", "-loglevel", "error", "-ss", f"{src:.3f}", "-i", path,
              "-vf", f"scale={W}:{H}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
@@ -265,62 +265,71 @@ def main():
         args.out = os.path.join(OUT, f"video-{LANG}.mp4")
     S = args.scale
     W, H = int(1920 * S) // 2 * 2, int(1080 * S) // 2 * 2
-    os.makedirs(OUT, exist_ok=True)
-
-    cl = clips()
-    t = 0.0
-    for i, c in enumerate(cl):
-        c["start"] = t
-        c["end"] = t + c["dur"]
-        tr = c["out"][1] if c["out"] else 0
-        t = c["end"] - tr
-    total = cl[-1]["end"]
-
-    timeline = {"total": total, "fps": FPS, "clips": [{k: c[k] for k in ("name", "start", "end", "dur")} | {"out": c["out"]} for c in cl],
+    cl = layout(clips())
+    timeline = {"total": cl[-1]["end"], "fps": FPS,
+                "clips": [{k: c[k] for k in ("name", "start", "end", "dur")} | {"out": c["out"]} for c in cl],
                 "events": {"logo": cl[1]["start"] + LOGO_START,
                            "door_open": cl[6]["start"] + DOOR_OPEN,
                            "bridge_lamp": cl[7]["start"] + BRIDGE_LAMP,
                            "bridge_open": cl[7]["start"] + BRIDGE_OPEN,
                            "states": [cl[3]["start"] + s for s in STATE_TIMES]}}
+    os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "timeline.json"), "w") as fh:
         json.dump(timeline, fh, indent=1)
-    print(f"total {total:.2f} s")
+    run_edit(cl, overlays(), GENERATORS, W, H, S, args.out, args.t_from, args.t_to)
 
-    grade = fx.Grade(W, H)
-    trans = {
-        "crack": fx.CrackShatter(W, H, cell=max(8, int(120 * S))),
-        "block": fx.BlockWipe(W, H, cell=max(8, int(120 * S))),
-        "mosaic": fx.Mosaic(max_block=max(4, int(96 * S))),
+
+def layout(cl):
+    """Start/end of every clip; each one overlaps the next by its out transition."""
+    t = 0.0
+    for c in cl:
+        c["start"] = t
+        c["end"] = t + c["dur"]
+        t = c["end"] - (c["out"][1] if c["out"] else 0)
+    return cl
+
+
+def transitions(W, H, S):
+    k = min(W, H) / 1080
+    return {
+        "crack": fx.CrackShatter(W, H, cell=max(8, int(120 * k))),
+        "block": fx.BlockWipe(W, H, cell=max(8, int(120 * k))),
+        "mosaic": fx.Mosaic(max_block=max(4, int(96 * k))),
         "redstone": fx.RedstoneWipe(W, H),
         "punch": fx.HeartPunch(),
-        "chunks": fx.ChunkLoad(W, H, cell=max(8, int(135 * S))),
+        "chunks": fx.ChunkLoad(W, H, cell=max(8, int(135 * k))),
         "dirt": fx.DirtLoading(W, H, S, T("Loading terrain")),
         "fade": fx.Fade(),
     }
-    ovl = overlays()
-    readers = {}
 
-    t_from, t_to = max(0, args.t_from), min(total, args.t_to)
+
+def run_edit(cl, ovl, generators, W, H, S, out, t_from=0.0, t_to=1e9, shots=None, crf=17):
+    """Renders a laid-out clip list with transitions and overlays to an mp4 (no sound)."""
+    total = cl[-1]["end"]
+    print(f"total {total:.2f} s")
+    grade = fx.Grade(W, H)
+    trans = transitions(W, H, S)
+    readers = {}
+    t_from, t_to = max(0, t_from), min(total, t_to)
     enc = subprocess.Popen(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-         "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
-         "-pix_fmt", "yuv420p", "-movflags", "+faststart", args.out], stdin=subprocess.PIPE)
+         "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
+         "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
 
     def clip_frame(i, c, gt):
         lt = gt - c["start"]
         if "gen" in c:
-            f = GENERATORS[c["gen"]](lt, W, H, S)
+            f = generators[c["gen"]](lt, W, H, S)
         else:
             if i not in readers:
-                readers[i] = Reader(c["name"], c["src"], W, H)
+                readers[i] = Reader(c.get("shot", c["name"]), c["src"], W, H, shots)
             f = grade(readers[i].frame(int(round(lt * FPS))), vignette=c.get("vignette", 1.0) * 0.8, exposure=c.get("exposure", 1.0))
         for t0, t1, draw in ovl.get(c["name"], []):
             if t0 <= lt < t1:
                 draw(f, lt, S)
         return f
 
-    n0, n1 = int(t_from * FPS), int(t_to * FPS)
-    for n in range(n0, n1):
+    for n in range(int(t_from * FPS), int(t_to * FPS)):
         gt = n / FPS
         active = [i for i, c in enumerate(cl) if c["start"] <= gt < c["end"]]
         if len(active) == 1:
@@ -330,8 +339,7 @@ def main():
             A = clip_frame(a, cl[a], gt)
             B = clip_frame(b, cl[b], gt)
             name, d = cl[a]["out"]
-            p = (gt - cl[b]["start"]) / d
-            frame = trans[name](A, B, p)
+            frame = trans[name](A, B, (gt - cl[b]["start"]) / d)
         for i in list(readers):
             if gt >= cl[i]["end"]:
                 readers.pop(i).close()
@@ -342,7 +350,7 @@ def main():
     enc.wait()
     for r in readers.values():
         r.close()
-    print("wrote", args.out)
+    print("wrote", out)
 
 
 if __name__ == "__main__":

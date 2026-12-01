@@ -45,7 +45,9 @@ import java.util.stream.Collectors;
  */
 public class TrailerRecorder implements FabricClientGameTest {
 	private static final int FPS = 30;
-	private static final int W = 1920, H = 1080;
+	/** HYPEBLOCK_TRAILER_VERTICAL=1 records 1080x1920 for Shorts into shots-vertical/, with a wider FOV. */
+	private static final boolean VERTICAL = "1".equals(System.getenv("HYPEBLOCK_TRAILER_VERTICAL"));
+	private static final int W = VERTICAL ? 1080 : 1920, H = VERTICAL ? 1920 : 1080;
 	private static final int[] SX = SampleWorldBuilder.STATION_X;
 
 	private final SampleWorldBuilder world = new SampleWorldBuilder();
@@ -59,7 +61,7 @@ public class TrailerRecorder implements FabricClientGameTest {
 		String only = System.getenv("HYPEBLOCK_TRAILER_SHOTS");
 		Set<String> wanted = only == null || only.isBlank() ? null
 				: Arrays.stream(only.split(",")).map(String::trim).collect(Collectors.toSet());
-		out = Path.of(System.getProperty("user.dir")).resolve("../trailer/shots").normalize();
+		out = Path.of(System.getProperty("user.dir")).resolve(VERTICAL ? "../trailer/shots-vertical" : "../trailer/shots").normalize();
 		try {
 			Files.createDirectories(out);
 		} catch (IOException e) {
@@ -69,7 +71,8 @@ public class TrailerRecorder implements FabricClientGameTest {
 		context.getInput().resizeWindow(W, H);
 		context.runOnClient(mc -> {
 			mc.options.chatVisibility().set(ChatVisiblity.HIDDEN);
-			mc.options.fov().set(60);
+			mc.options.fov().set(VERTICAL ? 80 : 60);
+			if (VERTICAL) mc.options.guiScale().set(4);
 			mc.options.bobView().set(false);
 		});
 

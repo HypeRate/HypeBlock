@@ -41,6 +41,10 @@ The user speaks German; answer in German.
   `build/trailer/HypeBlock-Trailer[-de].mp4`. VO lines and cue times: `script.py`; event times in
   the footage (door/bridge open): constants at the top of `render.py`.
 - ElevenLabs key: `elevenlabs-api-key.txt` in the repo root (git-ignored, starts with `sk_`).
+- Promo pieces: `promo.py short --lang en|de` (YouTube Short 1080x1920 from the vertical shots,
+  `HYPEBLOCK_TRAILER_VERTICAL=1` → `shots-vertical/`, voice `voiceover.py --script short`, burned-in
+  captions; the portrait window caps the GUI scale, so the HUD tile is magnified in the edit),
+  `promo.py teaser` (X, 13 s, no voice), `promo.py gif` (push GIF 640x320), `thumbnail.py` (YouTube/site).
 
 ## HypeRate API key (secret)
 
