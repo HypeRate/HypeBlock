@@ -12,7 +12,7 @@ GitHub release (built by CI with the API key from the repository secret), not a 
 | Name | HypeBlock – Real Heart Rate Redstone |
 | Summary (max. ~200 chars) | Your real heart rate in Minecraft: a pulse in your HUD and a HypeBlock that turns heart rates into redstone. Doors that open when you're calm, traps when you panic. Powered by HypeRate. |
 | Main category | Redstone |
-| Further categories | Utility & QoL, Miscellaneous |
+| Further categories | Utility & QoL (not "Miscellaneous": CurseForge rejects it for mods, "425 is not a valid Game Category For ClassId 6") |
 | License | MIT |
 | Source | https://github.com/HypeRate/HypeBlock |
 | Issues | https://github.com/HypeRate/HypeBlock/issues |
