@@ -47,3 +47,6 @@ HypeBlock_Konzept.pdf
 
 # ElevenLabs API key for the trailer voice-over (secret)
 elevenlabs-api-key.txt
+
+# Local Claude Code settings (preview config etc.)
+.claude/
