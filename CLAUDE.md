@@ -26,6 +26,22 @@ The user speaks German; answer in German.
 - Check API names with `javap` against the jars in `.gradle/loom-cache/minecraftMaven/` and the
   Fabric API module jars in `~/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/`.
 
+## Trailer (`tools/trailer/`)
+
+- `HYPEBLOCK_TRAILER=1 ./gradlew runClientGameTest` runs `TrailerRecorder`: camera flights through the
+  sample world at 30 fps (1920x1080), one shot per mp4 in `build/run/trailer/shots/`
+  (`HYPEBLOCK_TRAILER_SHOTS=bridge,...` redoes single shots). The server is frozen and stepped one tick
+  per recorded tick (`/tick freeze` + `/tick step 1`) and the BPM is refreshed server-side every tick,
+  otherwise countdowns run ~4x too fast and `HeartRates` (wall-clock ageing) goes OFFLINE.
+  PNG frames are piped straight into ffmpeg (little free disk space on this Mac).
+- Python (numpy, pillow, scipy; a venv is enough): `render.py --lang en|de` (edit, Minecraft-style
+  transitions, tooltips/toasts in the game font from the client jar), `voiceover.py --lang en|de`
+  (ElevenLabs, voice Laura `5Aahq892EEb6MdNwMM3p` via `ELEVEN_VOICE_ID`, `ELEVEN_MODEL=eleven_v4`,
+  free tier: mp3_44100_128 only), `mix.py --lang en|de` (synthesised score, SFX, VO, ducking, mux) →
+  `build/trailer/HypeBlock-Trailer[-de].mp4`. VO lines and cue times: `script.py`; event times in
+  the footage (door/bridge open): constants at the top of `render.py`.
+- ElevenLabs key: `elevenlabs-api-key.txt` in the repo root (git-ignored, starts with `sk_`).
+
 ## HypeRate API key (secret)
 
 - Never commit it. Locally: `hyperate-api-key.txt` in the repo root (git-ignored); CI: secret

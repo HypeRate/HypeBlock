@@ -15,7 +15,7 @@
     "de"
   ],
   "links": {
-    "download": "https://github.com/HypeRate/HypeBlock/releases/latest",
+    "download": "https://github.com/HypeRate/HypeBlock/releases",
     "source": "https://github.com/HypeRate/HypeBlock",
     "llms": "https://minecraft.hyperate.io/llms.txt"
   }

@@ -44,3 +44,6 @@ hyperate-api-key.txt
 
 # Internal concept draft, not part of the public repo
 HypeBlock_Konzept.pdf
+
+# ElevenLabs API key for the trailer voice-over (secret)
+elevenlabs-api-key.txt

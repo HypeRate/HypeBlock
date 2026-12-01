@@ -21,7 +21,7 @@ HypeBlock is made by [HypeRate](https://www.hyperate.io/), a live heart rate pla
 ## Links
 
 - [Website](https://minecraft.hyperate.io/): overview, interactive HypeBlock demo, build ideas, expert section, install guide, FAQ
-- [Download (latest release)](https://github.com/HypeRate/HypeBlock/releases/latest)
+- [Download (releases)](https://github.com/HypeRate/HypeBlock/releases)
 - [Source code on GitHub](https://github.com/HypeRate/HypeBlock)
 - [Release feed](https://github.com/HypeRate/HypeBlock/releases.atom)
 - [HypeRate](https://www.hyperate.io/)
@@ -48,3 +48,7 @@ Only your current BPM, while you are online. The server keeps it in memory and n
 
 ### Is it free?
 Yes. HypeBlock costs 0 € and is open source under the MIT license. The heart rate comes from the free HypeRate app.
+
+## Video
+
+- [HypeBlock trailer on YouTube](https://youtu.be/t0Yt1Q8s9jE): 2:18, the HUD, all outputs, calm door and HypeBridge in the sample world

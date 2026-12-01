@@ -7,7 +7,8 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"io.hyperate.hypeblock.gametest.HeartRateClientGameTest",
-			"io.hyperate.hypeblock.gametest.SampleWorldBuilder"
+			"io.hyperate.hypeblock.gametest.SampleWorldBuilder",
+			"io.hyperate.hypeblock.gametest.TrailerRecorder"
 		]
 	},
 	"depends": {
