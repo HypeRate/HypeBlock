@@ -67,7 +67,7 @@
    "operatingSystem": "Windows, macOS, Linux (Minecraft Java Edition)",
    "softwareVersion": "0.1.0",
    "license": "https://opensource.org/licenses/MIT",
-   "downloadUrl": "https://github.com/HypeRate/HypeBlock/releases/latest",
+   "downloadUrl": "https://github.com/HypeRate/HypeBlock/releases",
    "codeRepository": "https://github.com/HypeRate/HypeBlock",
    "softwareRequirements": "Minecraft Java Edition 26.3, Fabric Loader 0.20.1 or newer, Fabric API, HypeRate app on a smartwatch, phone or chest strap",
    "featureList": [
@@ -90,7 +90,20 @@
    "author": { "@id": "https://www.hyperate.io/#organization" },
    "publisher": { "@id": "https://www.hyperate.io/#organization" },
    "isAccessibleForFree": true,
-   "sameAs": ["https://github.com/HypeRate/HypeBlock"]
+   "sameAs": ["https://github.com/HypeRate/HypeBlock"],
+   "subjectOf": { "@id": "https://minecraft.hyperate.io/#trailer" }
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://minecraft.hyperate.io/#trailer",
+   "name": "HypeBlock – Your REAL Heart Rate in Minecraft | Fabric Mod Trailer",
+   "description": "Trailer of the HypeBlock mod: the real heart rate from HypeRate in the Minecraft HUD and as redstone (heartbeat, signal strength, calm door, HypeBridge, command blocks), recorded in the HypeBlock Showcase sample world.",
+   "thumbnailUrl": "https://minecraft.hyperate.io/assets/trailer.jpg",
+   "uploadDate": "2026-12-01",
+   "duration": "PT2M18S",
+   "contentUrl": "https://youtu.be/t0Yt1Q8s9jE",
+   "embedUrl": "https://www.youtube-nocookie.com/embed/t0Yt1Q8s9jE",
+   "inLanguage": "en"
   },
   {
    "@type": "FAQPage",
@@ -307,6 +320,22 @@
   .btn.soon { background: #3b3f52; cursor: default; }
   .btn.soon:hover { transform: none; }
   .hero-note { margin-top: 18px; color: var(--dim); font-size: 15px; }
+
+  /* ---------- Trailer (YouTube loads only after a click) ---------- */
+  .video { padding: 8px; max-width: 960px; margin: 0 auto; }
+  .yt { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: #000; cursor: pointer; overflow: hidden; }
+  .yt img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .yt:hover img { transform: scale(1.02); }
+  .yt .play {
+    position: absolute; left: 50%; top: 83%; font-size: clamp(9px, 1.5vw, 16px); width: 7em; height: 4.9em; transform: translate(-50%, -50%);
+    background: var(--redstone); border: 3px solid #000;
+    box-shadow: inset 3px 3px 0 rgba(255,255,255,.35), inset -3px -4px 0 rgba(0,0,0,.35), 0 5px 0 #000;
+  }
+  .yt .play::after { content: ""; position: absolute; left: 2.6em; top: 1.3em; border-style: solid; border-width: .95em 0 .95em 1.6em; border-color: transparent transparent transparent #fff; }
+  .yt:hover .play { background: #ff5566; }
+  .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .yt-note { text-align: center; color: var(--dim); font-size: 14px; margin: 10px 0 2px; }
+  .yt-note a { color: var(--soft); }
 
   /* ---------- Sections ---------- */
   section { padding: 90px 18px; position: relative; }
@@ -561,7 +590,8 @@
   <h1 class="toon"><span class="brand">HypeBlock</span><span data-i18n="hero.title1">Your heartbeat</span><br><span class="red" data-i18n="hero.title2">runs Minecraft.</span></h1>
   <p class="lead" data-i18n="hero.lead">A free mod by HypeRate: see your real heart rate in the game and turn it into redstone. Lamps that beat with you, doors that only open when you're calm, bridges that drop when your squad panics.</p>
   <div class="buttons">
-    <a class="btn btn-red" href="https://github.com/HypeRate/HypeBlock/releases/latest"><span data-i18n="hero.download">Download</span> <small>.jar</small></a>
+    <a class="btn btn-red" href="https://github.com/HypeRate/HypeBlock/releases"><span data-i18n="hero.download">Download</span> <small>.jar</small></a>
+    <a class="btn btn-dark" href="#trailer">&#9654; <span data-i18n="hero.trailer">Trailer</span></a>
     <a class="btn btn-grass" href="#world"><span data-i18n="hero.world">Sample world</span></a>
     <span class="btn soon" aria-disabled="true"><span>CurseForge</span> <small data-i18n="hero.soon">soon</small></span>
   </div>
@@ -576,6 +606,20 @@
   <div class="panel stat reveal"><b class="toon">/hr</b><span data-i18n="n4">plus your ID. No extra program.</span></div>
   <div class="panel stat reveal"><b class="toon">0 €</b><span data-i18n="n5">free and open source (MIT)</span></div>
 </div>
+
+<section class="alt" id="trailer">
+  <div class="wrap">
+    <h2 class="section-title toon reveal" data-i18n="trailer.title">See it in action</h2>
+    <p class="section-lead reveal" data-i18n="trailer.lead">Two minutes in the HypeBlock Showcase world: the heart rate HUD, every output, the calm door and the HypeBridge with a real countdown.</p>
+    <div class="panel video reveal">
+      <button type="button" class="yt" id="ytPlay" aria-label="Play the HypeBlock trailer">
+        <img src="assets/trailer.jpg" alt="HypeBlock trailer: your heart = redstone" width="1280" height="720" loading="lazy">
+        <span class="play" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="yt-note reveal"><span data-i18n="trailer.note">The video loads from YouTube (privacy-enhanced mode) when you click play.</span> <a href="https://youtu.be/t0Yt1Q8s9jE" target="_blank" rel="noopener" data-i18n="trailer.open">Watch on YouTube</a></p>
+  </div>
+</section>
 
 <section id="demo">
   <div class="wrap">
@@ -766,7 +810,7 @@ execute store result score #arena bpm run hypeblock value 12 64 -30</pre><button
           <li data-i18n="world.l5">Command block scoreboard</li>
         </ul>
         <div class="buttons" style="justify-content:flex-start">
-          <a class="btn btn-grass" href="https://github.com/HypeRate/HypeBlock/releases/latest"><span data-i18n="world.btn">Download world</span> <small>.zip</small></a>
+          <a class="btn btn-grass" href="https://github.com/HypeRate/HypeBlock/releases"><span data-i18n="world.btn">Download world</span> <small>.zip</small></a>
         </div>
         <p style="color:var(--dim);font-size:14px;margin-top:12px" data-i18n="world.note">Unpack the ZIP into your saves folder.</p>
       </div>
@@ -794,7 +838,7 @@ execute store result score #arena bpm run hypeblock value 12 64 -30</pre><button
     <img class="big px" src="assets/logo.png" alt="">
     <h2 class="section-title toon" data-i18n="cta.title">Build something that feels you.</h2>
     <div class="buttons">
-      <a class="btn btn-red" href="https://github.com/HypeRate/HypeBlock/releases/latest"><span data-i18n="hero.download">Download</span> <small>.jar</small></a>
+      <a class="btn btn-red" href="https://github.com/HypeRate/HypeBlock/releases"><span data-i18n="hero.download">Download</span> <small>.jar</small></a>
       <a class="btn btn-dark" href="https://github.com/HypeRate/HypeBlock" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -840,7 +884,11 @@ execute store result score #arena bpm run hypeblock value 12 64 -30</pre><button
       "nav.expert": "Experten-Modus", "nav.about": "Über uns",
       "hero.title1": "Dein Herzschlag", "hero.title2": "steuert Minecraft.",
       "hero.lead": "Eine kostenlose Mod von HypeRate: Sieh deinen echten Puls im Spiel und mach Redstone daraus. Lampen, die mit dir schlagen, Türen, die nur aufgehen, wenn du ruhig bist, Brücken, die nachgeben, wenn dein Team in Panik gerät.",
-      "hero.download": "Download", "hero.world": "Beispielwelt", "hero.soon": "bald",
+      "hero.download": "Download", "hero.world": "Beispielwelt", "hero.soon": "bald", "hero.trailer": "Trailer",
+      "trailer.title": "So sieht es aus",
+      "trailer.lead": "Zwei Minuten in der Beispielwelt HypeBlock Showcase: Puls im HUD, alle Ausgaben, die Ruhe-Tür und die HypeBridge mit echtem Countdown.",
+      "trailer.note": "Das Video wird erst beim Klick auf Play von YouTube geladen (erweiterter Datenschutzmodus).",
+      "trailer.open": "Auf YouTube ansehen",
       "hero.note": "Kostenlos · Minecraft Java 26.3 · Fabric · Einzelspieler &amp; Multiplayer",
       "n1": "Ausgaben: Schwellwert, Signalstärke, Herzschlag",
       "n2": "Redstone-Signal, direkt aus deinem Puls",
@@ -966,6 +1014,8 @@ execute store result score #arena bpm run hypeblock value 12 64 -30</pre><button
   function setLang(l) {
     lang = l;
     document.documentElement.lang = l;
+    var thumb = document.querySelector("#ytPlay img");
+    if (thumb) thumb.src = l === "de" ? "assets/trailer-de.jpg" : "assets/trailer.jpg";
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
       var text = l === "en" ? original[key] : T.de[key];
@@ -1184,6 +1234,22 @@ execute store result score #arena bpm run hypeblock value 12 64 -30</pre><button
   addEventListener("scroll", function () { tile.classList.toggle("show", scrollY > innerHeight * 0.6); }, { passive: true });
 
   // ---------- Reveal on scroll ----------
+  // ---------- Trailer: load the YouTube player only after a click ----------
+  var yt = document.getElementById("ytPlay");
+  if (yt) yt.addEventListener("click", function () {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/t0Yt1Q8s9jE?autoplay=1&rel=0&playsinline=1";
+    f.title = "HypeBlock trailer";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    yt.replaceChildren(f);
+    yt.style.cursor = "default";
+    // If a consent blocker swallowed the player, open YouTube instead
+    setTimeout(function () {
+      if (!/youtube/.test(f.getAttribute("src") || "")) window.open("https://youtu.be/t0Yt1Q8s9jE", "_blank", "noopener");
+    }, 1500);
+  }, { once: true });
+
   if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach(function (n) { io.observe(n); });
