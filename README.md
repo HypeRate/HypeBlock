@@ -2,7 +2,7 @@
 
 **Your real heart rate in Minecraft, powered by [HypeRate](https://www.hyperate.io/).**
 
-Website: [minecraft.hyperate.io](https://minecraft.hyperate.io/)
+Website: [minecraft.hyperate.io](https://minecraft.hyperate.io/) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/hypeblock-real-heart-rate-redstone) · [Releases](https://github.com/HypeRate/HypeBlock/releases)
 
 ![A heart of redstone lamps beating with the player's pulse](docs/screenshots/heartbeat.jpg)
 

@@ -1,7 +1,7 @@
 # HypeBlock – context for Claude
 
 Minecraft Java mod (Fabric, Minecraft 26.3, Java 25) that brings real heart rates from HypeRate into the
-game: a heart tile in the HUD now, later a placeable HypeBlock that turns heart rates into redstone
+game: a beating heart tile in the HUD and the placeable HypeBlock that turns heart rates into redstone
 (concept: HypeBlock_Konzept.pdf). Sister project of SusRate (Among Us) and HypeRaid (WoW).
 The user speaks German; answer in German.
 
@@ -49,7 +49,7 @@ The user speaks German; answer in German.
 ## HypeRate API key (secret)
 
 - Never commit it. Locally: `hyperate-api-key.txt` in the repo root (git-ignored); CI: secret
-  `HYPERATE_API_KEY` (not yet set on GitHub: CI builds a jar without key). The `generateApiKey` Gradle task writes it to `hypeblock/hyperate.key` in the
+  `HYPERATE_API_KEY` (set on GitHub since 2026-12-01). The `generateApiKey` Gradle task writes it to `hypeblock/hyperate.key` in the
   client resources of the jar.
 - Before every commit check: `git grep -q --cached -F "$(cat hyperate-api-key.txt)"` must find nothing.
 
@@ -102,7 +102,10 @@ The user speaks German; answer in German.
   (permissions for non-owners, average over real players); German texts in the screen (long labels).
 - Sample world done (5 stations, see README). `/hypeblock bpm <player>` and `/hypeblock value <pos>`
   return the BPM as command result for command blocks and data packs.
-- Repo: https://github.com/HypeRate/HypeBlock (public), website will be https://minecraft.hyperate.io/.
+- Published: repo https://github.com/HypeRate/HypeBlock (public), website https://minecraft.hyperate.io/
+  (live, deployed from `site/`), GitHub pre-release v0.1.0 "HypeBlock 0.1.0 Beta" (jar with key + sample
+  world ZIP), CurseForge https://www.curseforge.com/minecraft/mc-mods/hypeblock-real-heart-rate-redstone
+  (project "HypeBlock – Real Heart Rate Redstone" by HypeRate, file 0.1.0 for Fabric 26.3).
 - Landing page `site/` (static, like SusRate): hero with a CSS 3D HypeBlock cube, interactive demo
   (settings screen + tiny world running the same rule as `HypeBlockEntity` at 20 ticks/s with a
   simulated pulse), screenshots, build ideas, expert section, how it works, install, sample world, FAQ.
@@ -110,6 +113,6 @@ The user speaks German; answer in German.
   the demo and more command examples. EN in the page, DE in `T.de`. iubenda + Umami like SusRate
   (tracked URL minecraft.hyperate.io). GEO files: robots.txt, sitemap.xml, llms.txt, .well-known/ai.txt,
   ai/*.json; the FAQ is repeated in JSON-LD, llms.txt and ai/faq.json. Download buttons point at
-  `releases/latest` until there is a release. Preview: `.claude/launch.json` → `site` on port 8766.
-- Next: hosting for minecraft.hyperate.io, CurseForge texts (CURSEFORGE.md),
-  `HYPERATE_API_KEY` secret on GitHub, release with jar + sample world ZIP.
+  `releases` (`releases/latest` skips pre-releases); CurseForge buttons in hero, install step, CTA, footer. Preview: `.claude/launch.json` → `site` on port 8766.
+- Next: test with a real sensor and on a dedicated server with several players, check the German
+  labels in the settings screen; on every release update the jar name/version on the site, README and CurseForge.

@@ -22,6 +22,7 @@ HypeBlock is made by [HypeRate](https://www.hyperate.io/), a live heart rate pla
 
 - [Website](https://minecraft.hyperate.io/): overview, interactive HypeBlock demo, build ideas, expert section, install guide, FAQ
 - [Download (releases)](https://github.com/HypeRate/HypeBlock/releases)
+- [CurseForge](https://www.curseforge.com/minecraft/mc-mods/hypeblock-real-heart-rate-redstone)
 - [Source code on GitHub](https://github.com/HypeRate/HypeBlock)
 - [Release feed](https://github.com/HypeRate/HypeBlock/releases.atom)
 - [HypeRate](https://www.hyperate.io/)

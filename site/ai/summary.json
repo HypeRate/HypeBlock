@@ -16,6 +16,7 @@
   ],
   "links": {
     "download": "https://github.com/HypeRate/HypeBlock/releases",
+    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/hypeblock-real-heart-rate-redstone",
     "source": "https://github.com/HypeRate/HypeBlock",
     "llms": "https://minecraft.hyperate.io/llms.txt"
   }

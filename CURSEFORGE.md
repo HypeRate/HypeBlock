@@ -1,5 +1,7 @@
 # CurseForge listing
 
+Live: https://www.curseforge.com/minecraft/mc-mods/hypeblock-real-heart-rate-redstone
+
 Texts and settings for https://www.curseforge.com/minecraft (Mods). Create the project on
 https://authors.curseforge.com/ → **Create Project** → Minecraft → Mods. Upload the jar from the
 GitHub release (built by CI with the API key from the repository secret), not a local build without

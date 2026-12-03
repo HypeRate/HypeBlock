@@ -68,6 +68,7 @@
    "softwareVersion": "0.1.0",
    "license": "https://opensource.org/licenses/MIT",
    "downloadUrl": "https://github.com/HypeRate/HypeBlock/releases",
+   "installUrl": "https://www.curseforge.com/minecraft/mc-mods/hypeblock-real-heart-rate-redstone",
    "codeRepository": "https://github.com/HypeRate/HypeBlock",
    "softwareRequirements": "Minecraft Java Edition 26.3, Fabric Loader 0.20.1 or newer, Fabric API, HypeRate app on a smartwatch, phone or chest strap",
    "featureList": [
@@ -90,7 +91,7 @@
    "author": { "@id": "https://www.hyperate.io/#organization" },
    "publisher": { "@id": "https://www.hyperate.io/#organization" },
    "isAccessibleForFree": true,
-   "sameAs": ["https://github.com/HypeRate/HypeBlock"],
+   "sameAs": ["https://www.curseforge.com/minecraft/mc-mods/hypeblock-real-heart-rate-redstone", "https://github.com/HypeRate/HypeBlock"],
    "subjectOf": { "@id": "https://minecraft.hyperate.io/#trailer" }
   },
   {
@@ -317,8 +318,7 @@
   .btn-grass { background: var(--grass); }
   .btn-dark { background: var(--stone-2); }
   .btn-small { font-size: 16px; padding: 8px 16px; }
-  .btn.soon { background: #3b3f52; cursor: default; }
-  .btn.soon:hover { transform: none; }
+  .btn-cf { background: #f16436; }
   .hero-note { margin-top: 18px; color: var(--dim); font-size: 15px; }
 
   /* ---------- Trailer (YouTube loads only after a click) ---------- */
@@ -593,7 +593,7 @@
     <a class="btn btn-red" href="https://github.com/HypeRate/HypeBlock/releases"><span data-i18n="hero.download">Download</span> <small>.jar</small></a>
     <a class="btn btn-dark" href="#trailer">&#9654; <span data-i18n="hero.trailer">Trailer</span></a>
     <a class="btn btn-grass" href="#world"><span data-i18n="hero.world">Sample world</span></a>
-    <span class="btn soon" aria-disabled="true"><span>CurseForge</span> <small data-i18n="hero.soon">soon</small></span>
+    <a class="btn btn-cf" href="https://www.curseforge.com/minecraft/mc-mods/hypeblock-real-heart-rate-redstone" target="_blank" rel="noopener"><span>CurseForge</span></a>
   </div>
   <p class="hero-note" data-i18n="hero.note">Free · Minecraft Java 26.3 · Fabric · Singleplayer &amp; multiplayer</p>
   <div class="ground" aria-hidden="true"></div>
@@ -777,7 +777,7 @@ execute store result score #arena bpm run hypeblock value 12 64 -30</pre><button
     <div class="steps">
       <div class="panel step reveal"><h3 class="toon" data-i18n="s1.t">Get HypeRate</h3><p data-i18n="s1.html">Install <a href="https://www.hyperate.io/" target="_blank" rel="noopener">HypeRate</a> on your watch or phone and copy your HypeRate ID.</p></div>
       <div class="panel step reveal"><h3 class="toon" data-i18n="s2.t">Fabric</h3><p data-i18n="s2.html">Set up Minecraft 26.3 with <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Fabric Loader</a> and Fabric API. The CurseForge app does both for you.</p></div>
-      <div class="panel step reveal"><h3 class="toon" data-i18n="s3.t">Add HypeBlock</h3><p data-i18n="s3.html">Put <code>hypeblock-0.1.0.jar</code> into the <code>mods</code> folder and start the game.</p></div>
+      <div class="panel step reveal"><h3 class="toon" data-i18n="s3.t">Add HypeBlock</h3><p data-i18n="s3.html">Install it from <a href="https://www.curseforge.com/minecraft/mc-mods/hypeblock-real-heart-rate-redstone" target="_blank" rel="noopener">CurseForge</a> with one click, or put <code>hypeblock-0.1.0.jar</code> into the <code>mods</code> folder.</p></div>
       <div class="panel step reveal"><h3 class="toon" data-i18n="s4.t">Connect</h3><p data-i18n="s4.html">Type <code>/hr YOUR-ID</code> in the chat. Your heart appears top left – the mod remembers the ID.</p></div>
     </div>
     <div class="recipe reveal">
@@ -839,6 +839,7 @@ execute store result score #arena bpm run hypeblock value 12 64 -30</pre><button
     <h2 class="section-title toon" data-i18n="cta.title">Build something that feels you.</h2>
     <div class="buttons">
       <a class="btn btn-red" href="https://github.com/HypeRate/HypeBlock/releases"><span data-i18n="hero.download">Download</span> <small>.jar</small></a>
+      <a class="btn btn-cf" href="https://www.curseforge.com/minecraft/mc-mods/hypeblock-real-heart-rate-redstone" target="_blank" rel="noopener">CurseForge</a>
       <a class="btn btn-dark" href="https://github.com/HypeRate/HypeBlock" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -862,6 +863,7 @@ execute store result score #arena bpm run hypeblock value 12 64 -30</pre><button
     <a href="https://www.hyperate.io">hyperate.io</a>
     <a href="https://discord.gg/wQZu5HunUF">Discord</a>
     <a href="https://github.com/HypeRate/HypeBlock">GitHub</a>
+    <a href="https://www.curseforge.com/minecraft/mc-mods/hypeblock-real-heart-rate-redstone">CurseForge</a>
     <a href="https://among-us.hyperate.io/">SusRate</a>
     <a href="https://geometry-dash.hyperate.io/">Geometry Dash</a>
     <a href="#about" data-i18n="nav.about">About</a>
@@ -884,7 +886,7 @@ execute store result score #arena bpm run hypeblock value 12 64 -30</pre><button
       "nav.expert": "Experten-Modus", "nav.about": "Über uns",
       "hero.title1": "Dein Herzschlag", "hero.title2": "steuert Minecraft.",
       "hero.lead": "Eine kostenlose Mod von HypeRate: Sieh deinen echten Puls im Spiel und mach Redstone daraus. Lampen, die mit dir schlagen, Türen, die nur aufgehen, wenn du ruhig bist, Brücken, die nachgeben, wenn dein Team in Panik gerät.",
-      "hero.download": "Download", "hero.world": "Beispielwelt", "hero.soon": "bald", "hero.trailer": "Trailer",
+      "hero.download": "Download", "hero.world": "Beispielwelt", "hero.trailer": "Trailer",
       "trailer.title": "So sieht es aus",
       "trailer.lead": "Zwei Minuten in der Beispielwelt HypeBlock Showcase: Puls im HUD, alle Ausgaben, die Ruhe-Tür und die HypeBridge mit echtem Countdown.",
       "trailer.note": "Das Video wird erst beim Klick auf Play von YouTube geladen (erweiterter Datenschutzmodus).",
@@ -956,7 +958,7 @@ execute store result score #arena bpm run hypeblock value 12 64 -30</pre><button
       "install.lead": "Ein paar Minuten. Du brauchst Minecraft Java und HypeRate auf deiner Uhr oder deinem Handy.",
       "s1.t": "HypeRate holen", "s1.html": "Installier <a href=\"https://www.hyperate.io/\" target=\"_blank\" rel=\"noopener\">HypeRate</a> auf Uhr oder Handy und kopier deine HypeRate-ID.",
       "s2.t": "Fabric", "s2.html": "Richte Minecraft 26.3 mit <a href=\"https://fabricmc.net/use/installer/\" target=\"_blank\" rel=\"noopener\">Fabric Loader</a> und Fabric API ein. Die CurseForge-App macht beides für dich.",
-      "s3.t": "HypeBlock dazu", "s3.html": "Leg <code>hypeblock-0.1.0.jar</code> in den Ordner <code>mods</code> und starte das Spiel.",
+      "s3.t": "HypeBlock dazu", "s3.html": "Installier sie mit einem Klick über <a href=\"https://www.curseforge.com/minecraft/mc-mods/hypeblock-real-heart-rate-redstone\" target=\"_blank\" rel=\"noopener\">CurseForge</a> oder leg <code>hypeblock-0.1.0.jar</code> in den Ordner <code>mods</code>.",
       "s4.t": "Verbinden", "s4.html": "Tipp <code>/hr DEINE-ID</code> in den Chat. Oben links erscheint dein Herz – die Mod merkt sich die ID.",
       "recipe": "4 Eisenbarren, 4 Redstone, 1 Komparator. Platzieren, rechtsklicken, <b>Teilnehmen</b> drücken.",
       "install.note": "<b>Multiplayer:</b> Der Server und alle Spieler brauchen HypeBlock. HypeRate und einen Sensor braucht nur, wer seinen eigenen Puls teilen will.",
