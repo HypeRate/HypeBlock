@@ -385,10 +385,47 @@ def gif():
     print("wrote", path, os.path.getsize(path) // 1024, "KB,", len(frames), "frames")
 
 
+def gif_card():
+    """Card GIF (460x400) for previews that crop to an almost square box: everything centered with margin."""
+    W, H, fps, beat = 460, 400, 15, 0.75
+    shot = os.path.join(mc.ROOT, "build/run/trailer/shots/heartbeat.mp4")
+
+    def still(n):
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", shot, "-vf",
+                              f"select=eq(n\\,{n}),crop=920:800:575:215", "-frames:v", "1",
+                              "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+        f = np.frombuffer(raw, np.uint8).reshape(800, 920, 3)
+        f = fx.Grade(920, 800, vignette=0.6)(f, sat=1.25, exposure=1.7)
+        return np.asarray(Image.fromarray(f).resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.5))).astype(np.float32)
+
+    lit, dark = still(412), still(408)
+    face = mc.hb_texture("hypeblock_active")
+    title = mc.text_image("HYPEBLOCK", 5, bold=True)
+    sub = mc.text_image("Your heart = redstone", 2, 0xFF5555)
+    yy, xx = np.ogrid[0:H, 0:W]
+    glow_map = np.exp(-(((xx - W / 2) ** 2 + (yy - 140) ** 2) / 150 ** 2) * 2)[:, :, None] * np.array([255, 40, 60], np.float32)
+    frames = []
+    for i in range(int(round(2 * beat * fps))):
+        ph = ((i / fps) % beat) / beat
+        pulse = max(0.0, 1 - ph / 0.3)
+        f = (dark * (1 - pulse) + lit * pulse) * 0.55 + glow_map * (0.25 + 0.35 * pulse)
+        f = np.clip(f, 0, 255).astype(np.uint8).copy()
+        size = int(150 * (1 + 0.08 * pulse))
+        fx.over(f, face.resize((size, size), Image.NEAREST), (W - size) // 2, 140 - size // 2)
+        fx.over(f, title, (W - title.width) // 2, 248)
+        fx.over(f, sub, (W - sub.width) // 2, 312)
+        frames.append(Image.fromarray(f))
+    path = os.path.join(OUT, "HypeBlock-card.gif")
+    pal = frames[0].convert("P", palette=Image.ADAPTIVE, colors=128)
+    frames = [fr.quantize(palette=pal, dither=Image.Dither.NONE) for fr in frames]
+    frames[0].save(path, save_all=True, append_images=frames[1:], duration=int(1000 / fps), loop=0, optimize=True, disposal=1)
+    print("wrote", path, os.path.getsize(path) // 1024, "KB,", len(frames), "frames")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=["short", "teaser", "gif"])
+    ap.add_argument("what", choices=["short", "teaser", "gif", "gif-card"])
     ap.add_argument("--lang", default="en", choices=["en", "de"])
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
-    {"short": lambda: short(args.lang), "teaser": teaser, "gif": gif}[args.what]()
+    {"short": lambda: short(args.lang), "teaser": teaser, "gif": gif, "gif-card": gif_card}[args.what]()
